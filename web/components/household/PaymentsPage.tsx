@@ -18,7 +18,7 @@ export function PaymentsPage() {
 
   return (
     <>
-      <PageHeader title="Payment details" description="Where your share of each carbon sale is paid." />
+      <PageHeader title="Payment details" description="Where your recycling earnings are paid." />
       <Panel
         title="Where we pay you"
         description={details?.updated_at ? `Last changed ${longDate(details.updated_at.slice(0, 10))}` : "You're paid into your Access wallet unless you choose a bank account."}
@@ -43,7 +43,7 @@ export function PaymentsPage() {
           <p className="flex items-center gap-2 text-sm text-body"><LoaderCircle size={16} className="animate-spin" /> Loading</p>
         )}
       </Panel>
-      <p className="text-xs text-muted">We never ask for your PIN, card details or BVN by phone or SMS. Payments only come from KlimateX through Access Bank.</p>
+      <p className="text-xs text-muted">We never ask for your PIN, card details or BVN by phone or SMS. Payments only come from KlimateX through Access Bank. In this pilot they run through a bank sandbox.</p>
     </>
   );
 }

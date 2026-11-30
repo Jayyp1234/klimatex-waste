@@ -95,18 +95,11 @@ export function PayoutDetailsForm({ details, onSaved, submitLabel = "Save", seco
 
   return (
     <div className="space-y-4">
-      {details.has_loan && (
-        <p className="flex gap-2.5 rounded-xl border border-line bg-[#f7f9f6] px-4 py-3 text-[13px] leading-relaxed text-body">
-          <Landmark size={16} className="mt-0.5 shrink-0 text-forest" />
-          <span>You have an Access solar loan, so while it runs your earnings go straight to your loan repayments. The choice below applies once the loan is paid off.</span>
-        </p>
-      )}
-
       <div role="radiogroup" aria-label="Where we pay you" className="space-y-3">
         <Choice selected={method === "wallet"} onSelect={() => setMethod("wallet")} icon={<Wallet size={19} />} title="Access wallet" tag={details.wallet ? "Ready now" : undefined}>
           {details.wallet
-            ? `Opened for you on ${details.wallet.phone ?? "your phone number"} when your solar was fitted. Nothing to set up.`
-            : "Not open yet. Your installer can open one for you."}
+            ? `Opened for you on ${details.wallet.phone ?? "your phone number"} when you joined. Nothing to set up.`
+            : "Not open yet. Contact support and we'll open one for you."}
         </Choice>
         <Choice selected={method === "bank"} onSelect={() => setMethod("bank")} icon={<Building2 size={19} />} title="My bank account">
           {details.bank

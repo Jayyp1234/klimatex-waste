@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { HouseholdShell } from "@/components/household/HouseholdShell";
+import { RecyclingShell } from "@/components/waste/household/RecyclingShell";
 
-/** Every household page shares one shell: sidebar, header menus, and the home's data loaded once. */
+/** Every family page shares one shell: sidebar, header, and the family's recycling loaded once. */
 export default function HouseholdLayout({ children }: { children: ReactNode }) {
-  return <HouseholdShell>{children}</HouseholdShell>;
+  return <RecyclingShell>{children}</RecyclingShell>;
 }

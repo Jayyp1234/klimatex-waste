@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ContactSupport } from "@/components/household/ContactSupport";
+import { SupportPage } from "@/components/waste/household/FamilyPages";
 
-export const metadata: Metadata = { title: "Contact Support | KlimateX", description: "Ask KlimateX for help with your home." };
+export const metadata: Metadata = { title: "Contact support | KlimateX", description: "Ask KlimateX for help with your recycling." };
 
 export default function Page() {
-  return <ContactSupport />;
+  return <SupportPage />;
 }

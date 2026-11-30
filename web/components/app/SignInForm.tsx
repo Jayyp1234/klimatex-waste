@@ -4,17 +4,15 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, BadgeCheck, Building2, Eye, EyeOff, House, LoaderCircle, Lock, Mail, ShieldCheck, Sun, TriangleAlert } from "lucide-react";
-import { Co2Text } from "@/components/Co2Text";
+import { ArrowLeft, ArrowRight, BadgeCheck, Building2, Eye, EyeOff, House, LoaderCircle, Lock, Mail, ShieldCheck, TriangleAlert } from "lucide-react";
 import { ApiError, getSession, signIn } from "@/lib/api";
 import { homeFor } from "@/lib/workspaces";
 import { PhoneSignIn } from "./PhoneSignIn";
 
 /** Synthetic sandbox accounts, so a presenter can sign in as any role without typing an address. */
 const DEMO_ACCOUNTS = [
-  { label: "Buyer", email: "buyer@demo.klimatex.test" },
-  { label: "Auditor", email: "auditor@demo.klimatex.test" },
-  { label: "Installer", email: "installer@demo.klimatex.test" },
+  { label: "Producer", email: "buyer@demo.klimatex.test" },
+  { label: "Collector", email: "collector@demo.klimatex.test" },
   { label: "Lender", email: "lender@demo.klimatex.test" },
   { label: "Operations", email: "admin@demo.klimatex.test" },
 ];
@@ -25,48 +23,47 @@ const input =
 function BrandPanel() {
   return (
     <section aria-hidden className="relative hidden overflow-hidden bg-forest lg:flex lg:flex-col">
-      <Image src="/images/hero-home.webp" alt="" fill priority sizes="50vw" className="object-cover opacity-30 mix-blend-luminosity" />
       <div className="absolute inset-0 bg-gradient-to-br from-forest via-forest/85 to-[#06281a]/95" />
       <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-lime/15 blur-3xl" />
       <div className="absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-[#ffc629]/10 blur-3xl" />
 
       <div className="relative flex flex-1 flex-col px-12 pb-12 pt-11 xl:px-16">
         <Link href="/" tabIndex={-1} className="w-fit rounded-xl bg-white px-3 py-2 shadow-sm">
-          <Image src="/logo.svg" alt="KlimateX" width={130} height={32} className="h-7 w-auto" />
+          <Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} className="h-7 w-auto" />
         </Link>
 
         <div className="my-auto max-w-[460px] pt-6">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-lime">Household carbon infrastructure</p>
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-lime">A recycling wallet with a credit score</p>
           <h2 className="mt-4 text-[38px] font-semibold leading-[1.1] tracking-[-0.03em] text-white xl:text-[42px]">
-            Every tonne measured.
+            Every kilo weighed.
             <br />
             Every naira traced.
           </h2>
           <p className="mt-4 max-w-[400px] text-[16px] leading-relaxed text-white/70">
-            Families sign in with their phone. Companies and partners use their work email.
+            Households sign in with their phone. Collectors, producers and lenders use their email.
           </p>
 
           <div className="relative mt-8 h-[292px] xl:h-[230px] [@media(max-height:860px)]:h-[175px]">
             <div className="absolute left-0 top-0 w-[268px] rotate-[-3deg] rounded-2xl bg-white p-5 shadow-2xl shadow-black/30 transition duration-700 starting:translate-y-4 starting:opacity-0">
               <div className="flex items-center justify-between">
-                <p className="text-[13px] font-semibold text-ink">Home Energy Certificate</p>
-                <span className="rounded-md bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Grade B</span>
+                <p className="text-[13px] font-semibold text-ink">Pickup receipt</p>
+                <span className="rounded-md bg-forest px-2 py-0.5 text-[11px] font-semibold text-white">Grade E</span>
               </div>
               <p className="mt-3 text-ink">
-                <span className="text-[28px] font-semibold tracking-tight text-forest">2.1</span>{" "}
-                <span className="text-[14px] font-medium"><Co2Text text="tCO₂e / year" /></span>
+                <span className="text-[28px] font-semibold tracking-tight text-forest">6.4</span>{" "}
+                <span className="text-[14px] font-medium">kg weighed</span>
               </p>
               <div className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-xs text-body">
-                <Sun size={14} className="shrink-0 text-[#e3a600]" /> 2,006 kWh of solar a year
+                <BadgeCheck size={14} className="shrink-0 text-leaf" /> Paid to the wallet. Sample, synthetic.
               </div>
             </div>
 
             <div className="absolute right-0 top-[142px] w-[262px] rotate-[2.5deg] xl:top-[92px] [@media(max-height:860px)]:hidden rounded-2xl bg-white p-5 shadow-2xl shadow-black/30 transition delay-150 duration-700 starting:translate-y-4 starting:opacity-0">
               <div className="flex items-center gap-2 text-[13px] font-semibold text-leaf">
-                <BadgeCheck size={17} /> Credit retired
+                <BadgeCheck size={17} /> Recovery lot sold
               </div>
-              <p className="mt-2 font-mono text-[12px] text-ink">KX-NG-2026-LAG01-000001</p>
-              <p className="mt-1 text-xs text-body">For Mama Nkechi Provisions Ltd</p>
+              <p className="mt-2 font-mono text-[12px] text-ink">KXW-PLA-202610-001</p>
+              <p className="mt-1 text-xs text-body">Traceable to every weighed pickup</p>
               <div className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-xs text-body">
                 <ShieldCheck size={14} className="text-leaf" /> Ledger chain intact
               </div>
@@ -116,7 +113,7 @@ export function SignInForm() {
       <main className="relative flex flex-col bg-[radial-gradient(circle_at_top_right,#eff5ee,transparent_55%)] px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Link href="/" aria-label="KlimateX home" className="lg:hidden">
-            <Image src="/logo.svg" alt="KlimateX" width={130} height={32} priority className="h-7 w-auto" />
+            <Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} priority className="h-7 w-auto" />
           </Link>
           <Link href="/" className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-body transition hover:bg-mint hover:text-ink">
             <ArrowLeft size={15} /> Back to site
@@ -133,8 +130,8 @@ export function SignInForm() {
 
         <p className="text-center text-xs text-muted">
           {door === "home"
-            ? "Trouble signing in? Call your installer, or reset your PIN with a text code."
-            : "Trouble signing in? Ask your KlimateX administrator to reset your access."}
+            ? "Trouble signing in? Reset your PIN with a text code."
+            : "Trouble signing in? Ask your KlimateX Waste administrator to reset your access."}
         </p>
       </main>
     </div>
@@ -182,7 +179,7 @@ function EmailSignIn() {
             <Lock size={22} />
           </span>
           <h1 className="mt-6 text-[28px] font-semibold tracking-[-0.03em] text-ink">Business &amp; staff sign-in</h1>
-          <p className="mt-1.5 text-[15px] text-body">For buyers, installers, auditors, lenders and the KlimateX team.</p>
+          <p className="mt-1.5 text-[15px] text-body">For collectors, producers, lenders and the KlimateX Waste team.</p>
 
           <form onSubmit={submit} className="mt-8 space-y-5">
             <div>

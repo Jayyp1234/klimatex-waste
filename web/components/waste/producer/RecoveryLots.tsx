@@ -178,7 +178,7 @@ function LotDialog({ lot, live, buyerName, onClose, onBought }: { lot: Lot; live
 }
 
 /** The producer's side of recycling: verified, weighed material grouped into lots that can be bought once. */
-export function RecoveryLots({ buyerName }: { buyerName: string }) {
+export function RecoveryLots({ buyerName, scope = "all" }: { buyerName: string; scope?: "all" | "mine" }) {
   const [lots, setLots] = useState<Lot[] | null>(null);
   const [live, setLive] = useState(true);
   const [error, setError] = useState("");
@@ -202,7 +202,8 @@ export function RecoveryLots({ buyerName }: { buyerName: string }) {
   }, [version]);
 
   const materials = useMemo(() => [...new Set((lots ?? []).map((l) => l.material))].sort(), [lots]);
-  const shown = (lots ?? []).filter((l) => material === "all" || l.material === material);
+  const mine = (l: Lot) => isSold(l) && l.buyer === buyerName;
+  const shown = (lots ?? []).filter((l) => (scope === "mine" ? mine(l) : true) && (material === "all" || l.material === material));
   const open = (lots ?? []).filter((l) => !isSold(l));
   const sold = (lots ?? []).filter(isSold);
   const opened = lots?.find((l) => l.id === openId) ?? null;
@@ -262,7 +263,7 @@ export function RecoveryLots({ buyerName }: { buyerName: string }) {
                 </td>
               </tr>
             ))}
-            {shown.length === 0 && <tr><td colSpan={7} className="px-5 py-12 text-center text-sm text-body">No lots yet. Lots are built each month from verified pickups.</td></tr>}
+            {shown.length === 0 && <tr><td colSpan={7} className="px-5 py-12 text-center text-sm text-body">{scope === "mine" ? "You haven't bought a lot yet. Open Lots to buy one." : "No lots yet. Lots are built each month from verified pickups."}</td></tr>}
           </tbody>
         </table>
       </div>

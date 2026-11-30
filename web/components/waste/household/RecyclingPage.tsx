@@ -177,7 +177,7 @@ export function RecyclingPage() {
   );
 }
 
-function RequestForm({ prices, onSent, live }: { prices: Price[]; onSent: () => Promise<void>; live: boolean }) {
+export function RequestForm({ prices, onSent, live }: { prices: Price[]; onSent: () => Promise<void>; live: boolean }) {
   const [materials, setMaterials] = useState<string[]>([]);
   const [date, setDate] = useState(tomorrow);
   const [note, setNote] = useState("");
@@ -245,7 +245,7 @@ function RequestForm({ prices, onSent, live }: { prices: Price[]; onSent: () => 
   );
 }
 
-function WeeklyChart({ weekly }: { weekly: HouseholdWaste["weekly"] }) {
+export function WeeklyChart({ weekly }: { weekly: HouseholdWaste["weekly"] }) {
   if (weekly.length === 0) return <p className="py-8 text-center text-sm text-body">Your trend starts with your first pickup.</p>;
   const weeks = weekly.slice(-12);
   const max = Math.max(...weeks.map((w) => w.kg), 1);

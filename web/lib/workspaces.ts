@@ -1,55 +1,48 @@
-import { BarChart3, ClipboardCheck, Home, LayoutDashboard, Recycle, ShoppingBag, Wrench, type LucideIcon } from "lucide-react";
+import { BarChart3, Home, LayoutDashboard, Recycle, ShoppingBag, type LucideIcon } from "lucide-react";
 import type { Role } from "./api";
 
 export type Workspace = { title: string; summary: string; icon: LucideIcon; nav: string[] };
 
+/** The roles the recycling product has a workspace for. The API still knows older roles; they get a plain notice. */
+export type ProductRole = "household" | "collector" | "buyer" | "lender" | "admin";
+
 /** One workspace per role. Each is a section of the same app, sharing one layout and one sign-in. */
-export const workspaces: Record<Role, Workspace> = {
+export const workspaces: Record<ProductRole, Workspace> = {
   household: {
     title: "Household",
-    summary: "Your home's grade, solar, payouts and certificate.",
+    summary: "Your recycling, payouts and waste climate grade.",
     icon: Home,
-    nav: ["Home", "Energy", "Payouts", "Loan", "Certificate"],
+    nav: ["Home"],
   },
   collector: {
     title: "Collector",
     summary: "Weigh and photograph each pickup. Every verified kilo builds your credit history.",
     icon: Recycle,
-    nav: ["Pickups"],
-  },
-  installer: {
-    title: "Installer",
-    summary: "Every home you fitted: its solar, audit status and your earnings.",
-    icon: Wrench,
-    nav: ["Requests", "Overview", "Energy", "Attention", "Homes"],
-  },
-  auditor: {
-    title: "Auditor portal",
-    summary: "Review evidence, draw samples and sign off periods.",
-    icon: ClipboardCheck,
-    nav: ["Periods", "Sample", "Evidence", "Trail"],
+    nav: ["Requests", "New pickup", "Score and loan"],
   },
   buyer: {
-    title: "Credit marketplace",
-    summary: "Reserve, pay for and retire verified credits, and buy traceable recovery lots.",
+    title: "Producer",
+    summary: "Buy traceable recovery lots and prove what you recovered.",
     icon: ShoppingBag,
-    nav: ["Marketplace", "Orders", "Retirements", "Certificates"],
+    nav: ["Lots", "My lots", "Verify"],
   },
   lender: {
     title: "Lender dashboard",
-    summary: "Green credit for recyclers, and solar loans by metered energy grade.",
+    summary: "Green credit: who recycles reliably, and who the bank can't see yet.",
     icon: BarChart3,
-    nav: ["Green credit", "Portfolio", "Grades", "Solar loans", "Homes"],
+    nav: ["Green credit", "Loan approvals"],
   },
   admin: {
     title: "Operations console",
-    summary: "Recycling, homes, payouts and solar loans in one view.",
+    summary: "Recycling totals, grades and this month's recovery lots.",
     icon: LayoutDashboard,
-    nav: ["Recycling", "Requests", "Portfolio", "Grades", "Solar loans", "Homes"],
+    nav: ["Recycling", "Lots"],
   },
 };
 
-export const roles = Object.keys(workspaces) as Role[];
+export const roles = Object.keys(workspaces) as ProductRole[];
 
-/** Where each role lands after signing in. Buyers go to the finished marketplace. */
-export const homeFor = (role: Role) => (role === "buyer" ? "/app/marketplace/" : `/app/${role}/`);
+export const isProductRole = (role: Role): role is ProductRole => role in workspaces;
+
+/** Where each role lands after signing in. Producers go to the lots marketplace. */
+export const homeFor = (role: Role) => (!isProductRole(role) ? "/app/unavailable/" : role === "buyer" ? "/app/marketplace/" : `/app/${role}/`);

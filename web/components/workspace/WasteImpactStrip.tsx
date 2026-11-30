@@ -53,6 +53,7 @@ export function WasteImpactStrip() {
     setNotice(null);
     try {
       setNotice({ text: await buildLots(month, live) });
+      window.dispatchEvent(new Event("klimatex:lots-built"));
       setVersion((v) => v + 1);
     } catch (e) {
       setNotice({ text: e instanceof ApiError ? e.message : "The lots couldn't be built. Try again.", error: true });

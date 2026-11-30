@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { HelpCenter } from "@/components/household/HelpCenter";
+import { HelpPage } from "@/components/waste/household/FamilyPages";
 
-export const metadata: Metadata = { title: "Help Center | KlimateX", description: "Answers about your solar, payouts, certificate and loan." };
+export const metadata: Metadata = { title: "Help | KlimateX", description: "Answers about pickups, payments and your grade." };
 
 export default function Page() {
-  return <HelpCenter />;
+  return <HelpPage />;
 }

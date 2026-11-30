@@ -13,7 +13,6 @@ const nav = [
   { label: "Producers", href: "#producers" },
   { label: "Insights", href: "/insights/" },
   { label: "Verify a lot", href: "/lots/" },
-  { label: "Solar", href: "#solar" },
 ];
 
 export function SiteHeader() {

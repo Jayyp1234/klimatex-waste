@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { OverviewPage } from "@/components/household/pages";
+import { HomePage } from "@/components/waste/household/FamilyPages";
 
-export const metadata: Metadata = { title: "Your home | KlimateX", description: "Your home's solar, savings, grade and carbon payouts." };
+export const metadata: Metadata = { title: "Your recycling | KlimateX", description: "Your Waste Climate Grade, pickups and recycling earnings." };
 
 export default function Page() {
-  return <OverviewPage />;
+  return <HomePage />;
 }

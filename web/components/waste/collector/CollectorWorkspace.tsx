@@ -28,7 +28,7 @@ type State = { me: CollectorWaste; requests: PickupRequest[]; prices: Price[]; l
 const TABS: { id: Tab; label: string; icon: typeof Plus }[] = [
   { id: "requests", label: "Requests", icon: ClipboardList },
   { id: "pickup", label: "New pickup", icon: Plus },
-  { id: "score", label: "My score", icon: Gauge },
+  { id: "score", label: "Score and loan", icon: Gauge },
 ];
 
 const card = "rounded-2xl border border-line bg-white p-4 sm:p-5";
@@ -54,6 +54,19 @@ export function CollectorWorkspace() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // The app shell's menu links to #requests, #new-pickup and #score-and-loan; follow them.
+  useEffect(() => {
+    const follow = () => {
+      const hash = window.location.hash.slice(1);
+      if (hash === "requests") setTab("requests");
+      else if (hash.startsWith("new")) setTab("pickup");
+      else if (hash.startsWith("score") || hash === "loan") setTab("score");
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
 
   if (!state) {
     return (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { NotificationsPage } from "@/components/household/pages";
+import { NotificationsPage } from "@/components/waste/household/FamilyPages";
 
-export const metadata: Metadata = { title: "Notifications | KlimateX", description: "Alerts about your system and payments." };
+export const metadata: Metadata = { title: "Notifications | KlimateX", description: "Payments, pickups and checks." };
 
 export default function Page() {
   return <NotificationsPage />;

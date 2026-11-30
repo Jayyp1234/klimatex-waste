@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KlimateX Waste | A recycling wallet with a credit score",
+  title: "KlimateX Waste | A recycling wallet with a climate grade and a credit score",
   description:
     "KlimateX Waste pays households for sorted waste and turns the verified record into a credit history.",
 };

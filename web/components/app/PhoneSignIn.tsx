@@ -142,7 +142,7 @@ export function PhoneSignIn() {
     run(async () => {
       try {
         const user = await phoneComplete(setupToken, pinValue, name);
-        router.push(returning ? homeFor(user.role) : "/app/welcome/");
+        router.push(homeFor(user.role));
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) {
           // The setup window closed: go back to the start rather than leave a dead form.
@@ -303,7 +303,7 @@ export function PhoneSignIn() {
 
   return (
     <div>
-      <StepHeading icon={<Phone size={22} />} title="Sign in to your home">Use the phone number your installer registered.</StepHeading>
+      <StepHeading icon={<Phone size={22} />} title="Sign in to your home">Use the phone number you gave your collector.</StepHeading>
       <form onSubmit={submitPhone} className="mt-8 space-y-5">
         <div>
           <label htmlFor="phone" className="text-sm font-medium text-ink">Phone number</label>

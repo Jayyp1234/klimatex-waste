@@ -3,11 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { LogOut, Menu, X } from "lucide-react";
-import { api, getSession, signOut, type Role, type User } from "@/lib/api";
-import { homeFor, workspaces } from "@/lib/workspaces";
+import { api, getSession, signOut, type User } from "@/lib/api";
+import { homeFor, workspaces, type ProductRole } from "@/lib/workspaces";
 
 /** The layout every signed-in workspace shares. It confirms the session with the server before showing anything. */
-export function AppShell({ role, children }: { role: Role; children: ReactNode }) {
+export function AppShell({ role, children }: { role: ProductRole; children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const workspace = workspaces[role];
@@ -44,7 +44,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
       <aside className="bg-forest text-white/75 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <div className="flex items-center justify-between px-4 py-4 lg:px-5 lg:py-5">
           <span className="rounded-lg bg-white px-2.5 py-1.5">
-            <Image src="/logo.svg" alt="KlimateX" width={120} height={28} className="h-6 w-auto" />
+            <Image src="/logo.svg" alt="KlimateX Waste" width={120} height={28} className="h-6 w-auto" />
           </span>
           <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="rounded-md p-1.5 text-white lg:hidden">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}

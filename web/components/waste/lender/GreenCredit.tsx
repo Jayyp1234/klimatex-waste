@@ -122,6 +122,7 @@ export function GreenCredit() {
           <p className="mt-3 text-[12px] text-muted">The model shows associations in survey data, not causes. It is a second opinion, not a lending rule.</p>
         </Panel>
 
+        <div id="loan-approvals" className="scroll-mt-6">
         <Panel title="Green but invisible" description={`${invisible.length} ${invisible.length === 1 ? "person" : "people"} with a strong recycling record and a low chance of formal credit.`} flush>
           <div className="flex items-start gap-3 border-b border-line bg-[#fbfcfa] px-5 py-3.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mint text-forest"><Bike size={18} /></span>
@@ -154,6 +155,7 @@ export function GreenCredit() {
             </ul>
           )}
         </Panel>
+        </div>
       </div>
     </div>
   );

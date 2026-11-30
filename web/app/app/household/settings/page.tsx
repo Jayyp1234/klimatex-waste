@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ProfilePage } from "@/components/household/pages";
+import { ProfilePage } from "@/components/waste/household/FamilyPages";
 
-export const metadata: Metadata = { title: "Profile | KlimateX", description: "Your account and home." };
+export const metadata: Metadata = { title: "Profile | KlimateX", description: "Your account." };
 
 export default function Page() {
   return <ProfilePage />;

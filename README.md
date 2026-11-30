@@ -31,10 +31,10 @@ Other recycling apps pay for waste. The payment is where their record ends. Here
 
 | Who | Where | Sign in |
 | --- | --- | --- |
-| Family (Adaeze) | `/app/` → Recycling | Phone `0700 001 0012`. The sign-in code is shown on screen. |
+| Family (Adaeze) | `/app/` → Home, Pickups, Earnings | Phone `0700 001 0012`. The sign-in code is shown on screen. |
 | Collector (Tunde) | `/app/collector/` | `collector@demo.klimatex.test` |
-| Producer | `/app/marketplace/` → Recovery lots | `buyer@demo.klimatex.test` |
-| Lender | `/app/lender/` → Green credit | `lender@demo.klimatex.test` |
+| Producer | `/app/marketplace/` | `buyer@demo.klimatex.test` |
+| Lender | `/app/lender/` | `lender@demo.klimatex.test` |
 | Operations | `/app/admin/` | `admin@demo.klimatex.test` |
 | Anyone | `/lots/`, `/insights/` | No sign-in |
 
@@ -79,7 +79,7 @@ A household's grade is "CO2e avoided". It is not a carbon credit. The ledger is 
 | Folder | What | Stack |
 | --- | --- | --- |
 | `backend-php/` | The API, bank clients, ledger, payouts. The recycling module is in `src/Services/Waste/`. | PHP 8.3, SQLite or Postgres |
-| `web/` | Landing page and every workspace | Next.js 16, React 19, Tailwind 4 |
+| `web/` | Landing page and the household, collector, producer, lender and operations workspaces | Next.js 16, React 19, Tailwind 4 |
 | `app/`, `ml/` | The ML service: access models, grade and score endpoints | Python 3.12, FastAPI, LightGBM |
 | `models/` | The trained model, its manifest and fixed test predictions | |
 | `reports/access_model/` | Metrics, drivers, per-country tables, model card | |
@@ -87,6 +87,8 @@ A household's grade is "CO2e avoided". It is not a carbon credit. The ledger is 
 | `docs/` | PRD, deploy notes, and the KlimateX technical documentation | |
 
 This project builds on KlimateX, our earlier platform that pays households for switching from a generator to solar. The sign-in, wallet, ledger, payout and marketplace code comes from there. The recycling stream, the Waste Climate Grade, the Green Credit Score, recovery lots and the access models were built for this hackathon.
+
+The website is recycling only. The backend still carries the solar API and seeds its 20 demo homes, because the two share the ledger and payout code, but no screen reaches them.
 
 ## Run it
 

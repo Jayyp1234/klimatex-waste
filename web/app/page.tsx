@@ -2,10 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Factory, Recycle, Sun } from "lucide-react";
+import { ArrowRight, BarChart3, Factory, Recycle } from "lucide-react";
 import { Co2Text } from "@/components/Co2Text";
 import { SiteHeader } from "@/components/SiteHeader";
-import { VerifyButton, VerifyDialog } from "@/components/VerifyCredit";
 import { HeroPickup } from "@/components/waste/public/HeroPickup";
 import { RecyclingSection } from "@/components/waste/public/RecyclingSection";
 import { links } from "@/lib/links";
@@ -67,7 +66,7 @@ export default function HomePage() {
         <section className="overflow-hidden">
           <div className="mx-auto grid max-w-[1160px] items-center gap-10 px-4 pb-12 pt-11 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pb-16 lg:pt-14">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-leaf">A recycling wallet with a credit score</p>
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-leaf">A recycling wallet with a climate grade and a credit score</p>
               <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[50px]">
                 Every other recycling app pays for waste. <span className="text-forest">We turn waste into a credit history.</span>
               </h1>
@@ -153,23 +152,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="solar" aria-labelledby="solar-title" className="scroll-mt-20 border-t border-line py-12 lg:py-14">
-          <div className="mx-auto grid max-w-[1160px] items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <Image src="/images/hero-roof.webp" alt="Rooftop solar panels on a Lagos home" width={928} height={290} sizes="(min-width: 768px) 45vw, 100vw" className="w-full rounded-2xl" />
-            <div>
-              <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-leaf"><Sun size={14} /> Also on the same ledger</p>
-              <h2 id="solar-title" className="mt-3 text-[26px] font-semibold leading-tight tracking-[-0.03em] sm:text-[30px]">Household solar</h2>
-              <p className="mt-3 max-w-[520px] text-[15.5px] leading-[1.55] text-body">
-                The platform began with rooftop solar: it reads a home&apos;s inverter, grades the home A to G on how much power still comes from a generator, and pays families when verified carbon credits are sold. Recycling uses the same wallet, ledger and grades.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-[14.5px] font-medium">
-                <VerifyButton className="inline-flex items-center gap-1.5 text-forest hover:underline">Verify a solar credit <ArrowRight size={15} /></VerifyButton>
-                <Link href="/streets/" className="inline-flex items-center gap-1.5 text-forest hover:underline">Street grades <ArrowRight size={15} /></Link>
-                <a href={links.getStarted} className="inline-flex items-center gap-1.5 text-forest hover:underline">Get solar for a home <ArrowRight size={15} /></a>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer id="resources" className="bg-forest text-white/75">
@@ -179,14 +161,12 @@ export default function HomePage() {
             <a href="#recycling" className="hover:text-white">How it works</a>
             <Link href="/insights/" className="hover:text-white">Insights</Link>
             <Link href="/lots/" className="hover:text-white">Verify a lot</Link>
-            <a href="#solar" className="hover:text-white">Solar</a>
             <a href={links.signIn} className="hover:text-white">Sign in</a>
           </nav>
           <p className="text-xs">Sandbox environment. Synthetic pilot data.</p>
         </div>
       </footer>
 
-      <VerifyDialog />
     </div>
   );
 }
