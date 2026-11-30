@@ -114,4 +114,4 @@ dialog::backdrop {
 }
 
 /* Landing hero: the certificate sits at a slight angle. */
-.kx-hero-cert { transform: rotate(-2.5deg); }
+.kx-hero-cert { transform: rotate(3deg); }

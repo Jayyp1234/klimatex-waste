@@ -45,10 +45,10 @@ export default function HomePage() {
       <main>
         {/* 1. Hero */}
         <section className="overflow-hidden">
-          <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:pb-16 lg:pt-14">
             <div>
               <p className={eyebrow}>A recycling wallet with a climate grade and a credit score</p>
-              <h1 className="mt-4 text-[38px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[54px]">
+              <h1 className="mt-4 text-[38px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[50px]">
                 Every other recycling app pays for waste. <span className="text-forest">We turn waste into a credit history.</span>
               </h1>
               <p className="mt-5 max-w-[500px] text-[17px] leading-[1.5] text-body">
@@ -63,11 +63,14 @@ export default function HomePage() {
               <p className="mt-5 text-[12.5px] text-muted">Demo on synthetic pilot data. Prices and loan terms are illustrative.</p>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[520px] pb-10 lg:pb-0">
-              <figure className="kx-hero-cert w-[78%] overflow-hidden rounded-md border border-line bg-white shadow-[0_40px_80px_-30px_rgb(11_63_42/0.45)]">
-                <Image src="/images/screens/certificate.webp" alt="A Waste Climate Certificate: household, period, kilos recycled, CO2e avoided and the A to G grade ladder" width={668} height={944} priority sizes="(min-width: 1024px) 400px, 78vw" className="block h-auto w-full" />
-              </figure>
-              <PhoneFrame src="/images/screens/phone-household.webp" alt="The household home screen on a phone: the grade ladder, earnings and kilos recycled" priority className="absolute bottom-0 right-0 !w-[42%] max-w-[220px] lg:-bottom-8" />
+            <div className="mx-auto w-full max-w-[640px] lg:relative lg:pb-24">
+              <BrowserFrame src="/images/screens/hero-lender.webp" alt="The lender dashboard: a scatter plot of green score against access to credit, with the green but invisible group ranked beside it" width={1440} height={900} priority />
+              <div className="relative z-10 -mt-10 flex items-end justify-between gap-4 px-3 lg:static lg:mt-0 lg:block lg:px-0">
+                <PhoneFrame src="/images/screens/phone-household.webp" alt="The household home screen on a phone: the grade ladder, earnings and kilos recycled" priority className="!w-[34%] max-w-[150px] !rounded-[24px] !p-[5px] [&>div]:!rounded-[19px] lg:absolute lg:-left-12 lg:bottom-0 lg:!w-[132px]" />
+                <figure className="kx-hero-cert w-[42%] max-w-[190px] overflow-hidden rounded-md border border-line bg-white shadow-[0_30px_60px_-25px_rgb(11_63_42/0.45)] lg:absolute lg:-right-6 lg:bottom-2 lg:w-[190px]">
+                  <Image src="/images/screens/certificate.webp" alt="A Waste Climate Certificate with the A to G grade ladder" width={668} height={944} priority sizes="190px" className="block h-auto w-full" />
+                </figure>
+              </div>
             </div>
           </div>
         </section>
