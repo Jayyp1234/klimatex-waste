@@ -1,0 +1,18 @@
+# Runtime: what the two deployed services (API + dashboard) need. Dev and training extras: requirements-dev.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+httpx>=0.27
+joblib>=1.3
+streamlit>=1.33
+plotly>=5.20
+pillow>=10.0
+# Pinned to the versions the access model was trained with, so models/access_model.joblib unpickles cleanly.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+lightgbm==4.7.0
+# optional, for the sorting check: torch, open_clip_torch (install separately; not deployed)

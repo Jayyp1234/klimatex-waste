@@ -1,0 +1,791 @@
+{
+  "version": "findex2025-v2",
+  "source": {
+    "name": "World Bank, Global Findex Database 2025 (individual microdata)",
+    "ref": "WLD_2024_FINDEX_v02_M",
+    "url": "https://microdata.worldbank.org/index.php/catalog/7860",
+    "doi": "https://doi.org/10.48529/bk9n-8r43",
+    "fieldwork_year": 2024
+  },
+  "trained_on": "2026-11-30",
+  "scope": "Sub-Saharan Africa",
+  "rows_in_file_total": 144090,
+  "rows_in_file": 102954,
+  "economies_in_file": 98,
+  "rows_modelled": 35093,
+  "economies_modelled": 35,
+  "rows_train": 26319,
+  "rows_test": 8774,
+  "target": "Borrowed from a bank or similar financial institution (`fin22a`) or from a mobile money provider (`fin22a_1`) in the past 12 months.",
+  "target_rate_weighted": 0.1242,
+  "shipped_model": "lightgbm",
+  "selection": "Rule set before looking: LightGBM ships only if its grouped-CV AUC, averaged over the four outcomes, beats logistic regression by more than 0.003 and its grouped-CV Brier score is no worse. Result: AUC difference +0.0037, Brier difference -0.0013.",
+  "lightgbm_params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 8,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0
+  },
+  "metrics": {
+    "random_split": {
+      "auc": 0.8121,
+      "pr_auc": 0.3806,
+      "brier": 0.0904,
+      "calibration_gap": 0.0144,
+      "auc_ci95": [
+        0.7968,
+        0.8309
+      ],
+      "pr_auc_ci95": [
+        0.3493,
+        0.4175
+      ],
+      "brier_ci95": [
+        0.0853,
+        0.0956
+      ],
+      "base_rate": 0.1221
+    },
+    "grouped_cv_by_country": {
+      "auc": 0.7542,
+      "pr_auc": 0.2649,
+      "brier": 0.0989,
+      "calibration_gap": 0.0098,
+      "auc_ci95": [
+        0.7357,
+        0.7735
+      ],
+      "pr_auc_ci95": [
+        0.2248,
+        0.3147
+      ],
+      "brier_ci95": [
+        0.0857,
+        0.1154
+      ],
+      "base_rate": 0.1242
+    },
+    "nigeria_held_out_country": {
+      "auc": 0.695,
+      "n": 1000,
+      "brier": 0.075
+    },
+    "within_country_auc_median": 0.766,
+    "without_digital_pay": {
+      "random_split": {
+        "auc": 0.7731,
+        "pr_auc": 0.3464,
+        "brier": 0.094,
+        "calibration_gap": 0.0138
+      }
+    }
+  },
+  "digital_pay_lift_pp": 13.4,
+  "cutoff": 0.071,
+  "cutoffs": {
+    "account": 0.5858,
+    "borrowed_formal": 0.071,
+    "saved_formal": 0.2177,
+    "digital_payment": 0.5109
+  },
+  "top_drivers": [
+    {
+      "feature": "digital_pay",
+      "label": "Made or received a digital payment",
+      "mean_abs_shap": 0.8178
+    },
+    {
+      "feature": "country",
+      "label": "Country",
+      "mean_abs_shap": 0.3463
+    },
+    {
+      "feature": "internet",
+      "label": "Uses the internet",
+      "mean_abs_shap": 0.1898
+    },
+    {
+      "feature": "age",
+      "label": "Age",
+      "mean_abs_shap": 0.1499
+    },
+    {
+      "feature": "mobile",
+      "label": "Has a mobile phone",
+      "mean_abs_shap": 0.1436
+    }
+  ],
+  "outcomes": {
+    "account": {
+      "base_rate": 0.5562,
+      "features": [
+        "age",
+        "female",
+        "educ",
+        "inc_q",
+        "emp_in",
+        "urban",
+        "mobile",
+        "internet",
+        "country"
+      ],
+      "validation": {
+        "logistic": {
+          "random_split": {
+            "auc": 0.8275,
+            "pr_auc": 0.8505,
+            "brier": 0.1686,
+            "calibration_gap": 0.0165,
+            "auc_ci95": [
+              0.8171,
+              0.8381
+            ],
+            "pr_auc_ci95": [
+              0.8382,
+              0.8633
+            ],
+            "brier_ci95": [
+              0.163,
+              0.1737
+            ],
+            "base_rate": 0.5486
+          },
+          "grouped_cv": {
+            "auc": 0.7789,
+            "pr_auc": 0.8067,
+            "brier": 0.1893,
+            "calibration_gap": 0.0141,
+            "auc_ci95": [
+              0.7624,
+              0.8022
+            ],
+            "pr_auc_ci95": [
+              0.7511,
+              0.8537
+            ],
+            "brier_ci95": [
+              0.1763,
+              0.2003
+            ],
+            "base_rate": 0.5562
+          }
+        },
+        "lightgbm": {
+          "random_split": {
+            "auc": 0.8347,
+            "pr_auc": 0.8572,
+            "brier": 0.1649,
+            "calibration_gap": 0.0103,
+            "auc_ci95": [
+              0.8255,
+              0.8441
+            ],
+            "pr_auc_ci95": [
+              0.8455,
+              0.8688
+            ],
+            "brier_ci95": [
+              0.1601,
+              0.17
+            ],
+            "base_rate": 0.5486
+          },
+          "grouped_cv": {
+            "auc": 0.7857,
+            "pr_auc": 0.8136,
+            "brier": 0.1864,
+            "calibration_gap": 0.0146,
+            "auc_ci95": [
+              0.7692,
+              0.8086
+            ],
+            "pr_auc_ci95": [
+              0.7578,
+              0.859
+            ],
+            "brier_ci95": [
+              0.1741,
+              0.1974
+            ],
+            "base_rate": 0.5562
+          }
+        }
+      },
+      "nigeria_held_out": {
+        "auc": 0.88,
+        "n": 1000,
+        "brier": 0.1394
+      },
+      "within_country_auc_median": 0.79,
+      "fairness_worst": {
+        "group": "men, income quintile 2",
+        "gap_pp": 3.6,
+        "n": 635
+      },
+      "top_drivers": [
+        {
+          "feature": "country",
+          "label": "Country",
+          "mean_abs_shap": 0.5219
+        },
+        {
+          "feature": "internet",
+          "label": "Uses the internet",
+          "mean_abs_shap": 0.4926
+        },
+        {
+          "feature": "mobile",
+          "label": "Has a mobile phone",
+          "mean_abs_shap": 0.4675
+        },
+        {
+          "feature": "educ",
+          "label": "Education level",
+          "mean_abs_shap": 0.3635
+        },
+        {
+          "feature": "emp_in",
+          "label": "In the workforce",
+          "mean_abs_shap": 0.3115
+        },
+        {
+          "feature": "age",
+          "label": "Age",
+          "mean_abs_shap": 0.2349
+        },
+        {
+          "feature": "inc_q",
+          "label": "Household income quintile",
+          "mean_abs_shap": 0.1438
+        },
+        {
+          "feature": "urban",
+          "label": "Urban or rural",
+          "mean_abs_shap": 0.0771
+        },
+        {
+          "feature": "female",
+          "label": "Sex",
+          "mean_abs_shap": 0.0727
+        }
+      ],
+      "cutoff": 0.5858
+    },
+    "borrowed_formal": {
+      "base_rate": 0.1242,
+      "features": [
+        "age",
+        "female",
+        "educ",
+        "inc_q",
+        "emp_in",
+        "urban",
+        "mobile",
+        "internet",
+        "country",
+        "digital_pay"
+      ],
+      "validation": {
+        "logistic": {
+          "random_split": {
+            "auc": 0.8064,
+            "pr_auc": 0.3625,
+            "brier": 0.0914,
+            "calibration_gap": 0.0183,
+            "auc_ci95": [
+              0.79,
+              0.825
+            ],
+            "pr_auc_ci95": [
+              0.3359,
+              0.3966
+            ],
+            "brier_ci95": [
+              0.0863,
+              0.0965
+            ],
+            "base_rate": 0.1221
+          },
+          "grouped_cv": {
+            "auc": 0.7523,
+            "pr_auc": 0.2665,
+            "brier": 0.099,
+            "calibration_gap": 0.0099,
+            "auc_ci95": [
+              0.7327,
+              0.7726
+            ],
+            "pr_auc_ci95": [
+              0.225,
+              0.3165
+            ],
+            "brier_ci95": [
+              0.0857,
+              0.1159
+            ],
+            "base_rate": 0.1242
+          }
+        },
+        "lightgbm": {
+          "random_split": {
+            "auc": 0.8121,
+            "pr_auc": 0.3806,
+            "brier": 0.0904,
+            "calibration_gap": 0.0144,
+            "auc_ci95": [
+              0.7968,
+              0.8309
+            ],
+            "pr_auc_ci95": [
+              0.3493,
+              0.4175
+            ],
+            "brier_ci95": [
+              0.0853,
+              0.0956
+            ],
+            "base_rate": 0.1221
+          },
+          "grouped_cv": {
+            "auc": 0.7542,
+            "pr_auc": 0.2649,
+            "brier": 0.0989,
+            "calibration_gap": 0.0098,
+            "auc_ci95": [
+              0.7357,
+              0.7735
+            ],
+            "pr_auc_ci95": [
+              0.2248,
+              0.3147
+            ],
+            "brier_ci95": [
+              0.0857,
+              0.1154
+            ],
+            "base_rate": 0.1242
+          }
+        }
+      },
+      "nigeria_held_out": {
+        "auc": 0.695,
+        "n": 1000,
+        "brier": 0.075
+      },
+      "within_country_auc_median": 0.766,
+      "without_digital_pay": {
+        "random_split": {
+          "auc": 0.7731,
+          "pr_auc": 0.3464,
+          "brier": 0.094,
+          "calibration_gap": 0.0138
+        }
+      },
+      "fairness_worst": {
+        "group": "men, income quintile 4",
+        "gap_pp": -1.6,
+        "n": 879
+      },
+      "top_drivers": [
+        {
+          "feature": "digital_pay",
+          "label": "Made or received a digital payment",
+          "mean_abs_shap": 0.8178
+        },
+        {
+          "feature": "country",
+          "label": "Country",
+          "mean_abs_shap": 0.3463
+        },
+        {
+          "feature": "internet",
+          "label": "Uses the internet",
+          "mean_abs_shap": 0.1898
+        },
+        {
+          "feature": "age",
+          "label": "Age",
+          "mean_abs_shap": 0.1499
+        },
+        {
+          "feature": "mobile",
+          "label": "Has a mobile phone",
+          "mean_abs_shap": 0.1436
+        },
+        {
+          "feature": "emp_in",
+          "label": "In the workforce",
+          "mean_abs_shap": 0.105
+        },
+        {
+          "feature": "educ",
+          "label": "Education level",
+          "mean_abs_shap": 0.0673
+        },
+        {
+          "feature": "urban",
+          "label": "Urban or rural",
+          "mean_abs_shap": 0.0557
+        },
+        {
+          "feature": "inc_q",
+          "label": "Household income quintile",
+          "mean_abs_shap": 0.0406
+        },
+        {
+          "feature": "female",
+          "label": "Sex",
+          "mean_abs_shap": 0.0162
+        }
+      ],
+      "cutoff": 0.071
+    },
+    "saved_formal": {
+      "base_rate": 0.3159,
+      "features": [
+        "age",
+        "female",
+        "educ",
+        "inc_q",
+        "emp_in",
+        "urban",
+        "mobile",
+        "internet",
+        "country",
+        "digital_pay"
+      ],
+      "validation": {
+        "logistic": {
+          "random_split": {
+            "auc": 0.8423,
+            "pr_auc": 0.6865,
+            "brier": 0.1456,
+            "calibration_gap": 0.0147,
+            "auc_ci95": [
+              0.8335,
+              0.8516
+            ],
+            "pr_auc_ci95": [
+              0.6668,
+              0.7072
+            ],
+            "brier_ci95": [
+              0.1406,
+              0.1505
+            ],
+            "base_rate": 0.3078
+          },
+          "grouped_cv": {
+            "auc": 0.8269,
+            "pr_auc": 0.6441,
+            "brier": 0.1525,
+            "calibration_gap": 0.0078,
+            "auc_ci95": [
+              0.8108,
+              0.8452
+            ],
+            "pr_auc_ci95": [
+              0.5944,
+              0.6888
+            ],
+            "brier_ci95": [
+              0.1375,
+              0.1646
+            ],
+            "base_rate": 0.3159
+          }
+        },
+        "lightgbm": {
+          "random_split": {
+            "auc": 0.845,
+            "pr_auc": 0.6882,
+            "brier": 0.145,
+            "calibration_gap": 0.0236,
+            "auc_ci95": [
+              0.8363,
+              0.854
+            ],
+            "pr_auc_ci95": [
+              0.6698,
+              0.7087
+            ],
+            "brier_ci95": [
+              0.1401,
+              0.1502
+            ],
+            "base_rate": 0.3078
+          },
+          "grouped_cv": {
+            "auc": 0.8268,
+            "pr_auc": 0.6434,
+            "brier": 0.1529,
+            "calibration_gap": 0.0098,
+            "auc_ci95": [
+              0.8097,
+              0.8454
+            ],
+            "pr_auc_ci95": [
+              0.5944,
+              0.6911
+            ],
+            "brier_ci95": [
+              0.1377,
+              0.1652
+            ],
+            "base_rate": 0.3159
+          }
+        }
+      },
+      "nigeria_held_out": {
+        "auc": 0.871,
+        "n": 1000,
+        "brier": 0.151
+      },
+      "within_country_auc_median": 0.818,
+      "without_digital_pay": {
+        "random_split": {
+          "auc": 0.7913,
+          "pr_auc": 0.6329,
+          "brier": 0.1643,
+          "calibration_gap": 0.0188
+        }
+      },
+      "fairness_worst": {
+        "group": "men, income quintile 5",
+        "gap_pp": 3.9,
+        "n": 1317
+      },
+      "top_drivers": [
+        {
+          "feature": "digital_pay",
+          "label": "Made or received a digital payment",
+          "mean_abs_shap": 1.1216
+        },
+        {
+          "feature": "country",
+          "label": "Country",
+          "mean_abs_shap": 0.3031
+        },
+        {
+          "feature": "internet",
+          "label": "Uses the internet",
+          "mean_abs_shap": 0.2792
+        },
+        {
+          "feature": "mobile",
+          "label": "Has a mobile phone",
+          "mean_abs_shap": 0.2096
+        },
+        {
+          "feature": "emp_in",
+          "label": "In the workforce",
+          "mean_abs_shap": 0.1782
+        },
+        {
+          "feature": "inc_q",
+          "label": "Household income quintile",
+          "mean_abs_shap": 0.1231
+        },
+        {
+          "feature": "educ",
+          "label": "Education level",
+          "mean_abs_shap": 0.1217
+        },
+        {
+          "feature": "female",
+          "label": "Sex",
+          "mean_abs_shap": 0.0687
+        },
+        {
+          "feature": "age",
+          "label": "Age",
+          "mean_abs_shap": 0.0575
+        },
+        {
+          "feature": "urban",
+          "label": "Urban or rural",
+          "mean_abs_shap": 0.0083
+        }
+      ],
+      "cutoff": 0.2177
+    },
+    "digital_payment": {
+      "base_rate": 0.5043,
+      "features": [
+        "age",
+        "female",
+        "educ",
+        "inc_q",
+        "emp_in",
+        "urban",
+        "mobile",
+        "internet",
+        "country"
+      ],
+      "validation": {
+        "logistic": {
+          "random_split": {
+            "auc": 0.8301,
+            "pr_auc": 0.8288,
+            "brier": 0.1686,
+            "calibration_gap": 0.0187,
+            "auc_ci95": [
+              0.8207,
+              0.8393
+            ],
+            "pr_auc_ci95": [
+              0.815,
+              0.8403
+            ],
+            "brier_ci95": [
+              0.1636,
+              0.1734
+            ],
+            "base_rate": 0.4961
+          },
+          "grouped_cv": {
+            "auc": 0.7844,
+            "pr_auc": 0.7774,
+            "brier": 0.1891,
+            "calibration_gap": 0.0168,
+            "auc_ci95": [
+              0.7669,
+              0.8064
+            ],
+            "pr_auc_ci95": [
+              0.7243,
+              0.8267
+            ],
+            "brier_ci95": [
+              0.1791,
+              0.1968
+            ],
+            "base_rate": 0.5043
+          }
+        },
+        "lightgbm": {
+          "random_split": {
+            "auc": 0.8377,
+            "pr_auc": 0.8357,
+            "brier": 0.1645,
+            "calibration_gap": 0.017,
+            "auc_ci95": [
+              0.8285,
+              0.8466
+            ],
+            "pr_auc_ci95": [
+              0.824,
+              0.848
+            ],
+            "brier_ci95": [
+              0.1598,
+              0.1694
+            ],
+            "base_rate": 0.4961
+          },
+          "grouped_cv": {
+            "auc": 0.7907,
+            "pr_auc": 0.7865,
+            "brier": 0.1863,
+            "calibration_gap": 0.0181,
+            "auc_ci95": [
+              0.7735,
+              0.8122
+            ],
+            "pr_auc_ci95": [
+              0.7321,
+              0.8342
+            ],
+            "brier_ci95": [
+              0.1763,
+              0.1934
+            ],
+            "base_rate": 0.5043
+          }
+        }
+      },
+      "nigeria_held_out": {
+        "auc": 0.847,
+        "n": 1000,
+        "brier": 0.1617
+      },
+      "within_country_auc_median": 0.797,
+      "fairness_worst": {
+        "group": "women, income quintile 2",
+        "gap_pp": 3.2,
+        "n": 820
+      },
+      "top_drivers": [
+        {
+          "feature": "internet",
+          "label": "Uses the internet",
+          "mean_abs_shap": 0.546
+        },
+        {
+          "feature": "country",
+          "label": "Country",
+          "mean_abs_shap": 0.5424
+        },
+        {
+          "feature": "mobile",
+          "label": "Has a mobile phone",
+          "mean_abs_shap": 0.4989
+        },
+        {
+          "feature": "educ",
+          "label": "Education level",
+          "mean_abs_shap": 0.3552
+        },
+        {
+          "feature": "emp_in",
+          "label": "In the workforce",
+          "mean_abs_shap": 0.3338
+        },
+        {
+          "feature": "age",
+          "label": "Age",
+          "mean_abs_shap": 0.1913
+        },
+        {
+          "feature": "inc_q",
+          "label": "Household income quintile",
+          "mean_abs_shap": 0.1653
+        },
+        {
+          "feature": "female",
+          "label": "Sex",
+          "mean_abs_shap": 0.0821
+        },
+        {
+          "feature": "urban",
+          "label": "Urban or rural",
+          "mean_abs_shap": 0.0616
+        }
+      ],
+      "cutoff": 0.5109
+    }
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  },
+  "sha256": "d1acf2d8ae990f680fdd3fa993720a0d6837f0b57b94374bbd1451de9bf69647",
+  "model_file_kb": 438.0,
+  "intended_use": "A screening signal, not a lending rule.",
+  "notes": [
+    "Associations in survey data, not causal effects.",
+    "Grouped CV scores every country with a model that never saw it; it is the harder test.",
+    "Survey weights are scaled within each economy, so each economy counts about equally, not by population.",
+    "Mobile money loans are only possible for mobile money users, so the digital-payments link is partly built in.",
+    "Each cutoff is the median predicted probability, a relative line, not a lending rule.",
+    "The formal borrowing questions were not asked in 42 mostly high-income economies, so they are left out."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "v1",
+  "currency": "NGN",
+  "status": "ILLUSTRATIVE - replace with aggregator offtake prices before any pilot. Never present as market prices.",
+  "kobo_per_kg": {"plastic": 15000, "paper": 6000, "metal": 25000, "glass": 3000, "organic_food": 2000, "organic_garden": 1000, "ewaste": 0, "residual": 0},
+  "well_sorted_bonus_pct": 5,
+  "well_sorted_threshold": 0.95
+}

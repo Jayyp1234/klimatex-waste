@@ -1,0 +1,5 @@
+-r requirements.txt
+# Training (ml/access_model/train.py) and tests only. Not installed in the deployed image.
+shap>=0.45
+pyreadstat>=1.2
+pytest>=8.0

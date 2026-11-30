@@ -1,0 +1,13 @@
+# `railway up` from the repo root deploys the ML service only. Send just what its Dockerfile copies.
+/web
+/backend-php
+/dashboards
+/data
+/docs
+/reports
+/brand
+/tests
+/db
+/.venv
+/.claude
+*.db

@@ -1,0 +1,11 @@
+feature,label,auc_drop
+digital_pay,Made or received a digital payment,0.1606
+country,Country,0.0685
+age,Age,0.0194
+internet,Uses the internet,0.016
+educ,Education level,0.0062
+mobile,Has a mobile phone,0.0061
+inc_q,Household income quintile,0.0053
+emp_in,In the workforce,0.0046
+urban,Urban or rural,0.0025
+female,Sex,0.001

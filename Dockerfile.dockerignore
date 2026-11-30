@@ -1,0 +1,9 @@
+# Build context for the ML service Dockerfile only: send just what the image copies.
+*
+!requirements-ml.txt
+!app
+!ml
+!params
+!models
+**/__pycache__
+**/*.pyc

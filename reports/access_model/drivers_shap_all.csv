@@ -1,0 +1,39 @@
+outcome,feature,label,mean_abs_shap
+account,country,Country,0.5219
+account,internet,Uses the internet,0.4926
+account,mobile,Has a mobile phone,0.4675
+account,educ,Education level,0.3635
+account,emp_in,In the workforce,0.3115
+account,age,Age,0.2349
+account,inc_q,Household income quintile,0.1438
+account,urban,Urban or rural,0.0771
+account,female,Sex,0.0727
+borrowed_formal,digital_pay,Made or received a digital payment,0.8178
+borrowed_formal,country,Country,0.3463
+borrowed_formal,internet,Uses the internet,0.1898
+borrowed_formal,age,Age,0.1499
+borrowed_formal,mobile,Has a mobile phone,0.1436
+borrowed_formal,emp_in,In the workforce,0.105
+borrowed_formal,educ,Education level,0.0673
+borrowed_formal,urban,Urban or rural,0.0557
+borrowed_formal,inc_q,Household income quintile,0.0406
+borrowed_formal,female,Sex,0.0162
+saved_formal,digital_pay,Made or received a digital payment,1.1216
+saved_formal,country,Country,0.3031
+saved_formal,internet,Uses the internet,0.2792
+saved_formal,mobile,Has a mobile phone,0.2096
+saved_formal,emp_in,In the workforce,0.1782
+saved_formal,inc_q,Household income quintile,0.1231
+saved_formal,educ,Education level,0.1217
+saved_formal,female,Sex,0.0687
+saved_formal,age,Age,0.0575
+saved_formal,urban,Urban or rural,0.0083
+digital_payment,internet,Uses the internet,0.546
+digital_payment,country,Country,0.5424
+digital_payment,mobile,Has a mobile phone,0.4989
+digital_payment,educ,Education level,0.3552
+digital_payment,emp_in,In the workforce,0.3338
+digital_payment,age,Age,0.1913
+digital_payment,inc_q,Household income quintile,0.1653
+digital_payment,female,Sex,0.0821
+digital_payment,urban,Urban or rural,0.0616

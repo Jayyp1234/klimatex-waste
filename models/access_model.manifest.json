@@ -1,0 +1,15 @@
+{
+  "file": "access_model.joblib",
+  "sha256": "d1acf2d8ae990f680fdd3fa993720a0d6837f0b57b94374bbd1451de9bf69647",
+  "version": "findex2025-v2",
+  "trained_on": "2026-11-30",
+  "model_name": "lightgbm",
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  }
+}

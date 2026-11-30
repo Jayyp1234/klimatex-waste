@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ink: #10201a;
+  --color-body: #41504a;
+  --color-muted: #6b7872;
+  --color-forest: #0b3f2a;
+  --color-forest-hover: #0f5237;
+  --color-leaf: #14683f;
+  --color-lime: #86d92b;
+  --color-mint: #eff5ee;
+  --color-mint-strong: #e3eee1;
+  --color-line: #e1e7e0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+dialog::backdrop {
+  background: rgb(8 30 20 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Landing-page showcase: phones drift gently; nothing moves for people who ask for less motion. */
+@keyframes kx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes kx-float-tilt {
+  0%, 100% { transform: translateY(0) rotate(var(--kx-tilt, -8deg)); }
+  50% { transform: translateY(-14px) rotate(var(--kx-tilt, -8deg)); }
+}
+@keyframes kx-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.kx-float { animation: kx-float 6s ease-in-out infinite; }
+.kx-float-tilt { animation: kx-float-tilt 7s ease-in-out infinite; }
+.kx-progress { transform-origin: left; animation: kx-progress var(--kx-duration, 4s) linear forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kx-float, .kx-float-tilt, .kx-progress { animation: none; }
+  .kx-float-tilt { transform: rotate(var(--kx-tilt, -8deg)); }
+}
+
+/* Landing-page chat previews (Telegram and WhatsApp). */
+.kx-tg-wallpaper {
+  background-color: #b5d29a;
+  background-image:
+    url("/images/chat-doodles-tg.svg"),
+    linear-gradient(160deg, #dbe8b3 0%, #b7d59b 38%, #8fc49a 72%, #9dc8a8 100%);
+  background-size: 190px 190px, 100% 100%;
+}
+.kx-wa-wallpaper {
+  background-color: #efeae2;
+  background-image: url("/images/chat-doodles-wa.svg");
+  background-size: 190px 190px;
+}
+@keyframes kx-msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kx-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.kx-msg-in { animation: kx-msg-in 0.28s ease-out both; }
+.kx-dot { animation: kx-dot 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kx-msg-in, .kx-dot { animation: none; }
+}
+
+/* Family sign-up and tracker: each screen settles in; the sun turns slowly; the old generator drifts off.
+   Everything is still for people who ask for less motion. */
+@keyframes kx-step-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kx-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes kx-drift-away {
+  0%, 15% { transform: translateX(0); opacity: 0.85; }
+  85%, 100% { transform: translateX(-14px); opacity: 0.35; }
+}
+@keyframes kx-flow {
+  to { stroke-dashoffset: -16; }
+}
+@keyframes kx-ring {
+  0% { box-shadow: 0 0 0 0 rgb(134 217 43 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgb(134 217 43 / 0); }
+}
+.kx-step-in { animation: kx-step-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.kx-spin-slow { animation: kx-spin 40s linear infinite; transform-box: fill-box; transform-origin: center; }
+.kx-drift-away { animation: kx-drift-away 5s ease-in-out infinite alternate; transform-box: fill-box; }
+.kx-flow { animation: kx-flow 1.2s linear infinite; }
+.kx-ring { animation: kx-ring 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kx-step-in, .kx-spin-slow, .kx-drift-away, .kx-flow, .kx-ring { animation: none; }
+}

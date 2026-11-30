@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "source": "IPCC 2006 Vol. 5 (Ch. 3 dumpsites, Ch. 4 composting, Ch. 5 open burning), AR5 GWPs (CH4 28, N2O 265)",
+  "gwp": {"ch4": 28, "n2o": 265},
+  "dumpsite": {"mcf": 0.6, "docf": 0.5, "f": 0.5, "doc": {"food": 0.15, "garden": 0.20, "paper": 0.40}},
+  "burn_share": 0.5,
+  "factors_kgco2e_per_kg": {
+    "organic_food":   {"dumped": 0.84, "compost": 0.18, "biogas": 0.02},
+    "organic_garden": {"dumped": 1.12, "compost": 0.18},
+    "plastic":        {"dumped": 0.0, "burned": 1.82, "recycle": 0.0},
+    "paper":          {"dumped": 2.24, "burned": 0.23, "recycle": 0.0},
+    "metal":          {"dumped": 0.0, "recycle": 0.0},
+    "glass":          {"dumped": 0.0, "recycle": 0.0},
+    "ewaste":         {"dumped": 0.0, "certified": 0.0},
+    "residual":       {"dumped": 0.60}
+  },
+  "notes": "residual 0.60 and burn_share 0.5 are assumptions; say so in the pitch. Keep app/core/grade.py FACTORS in sync, and store this version on every GradeSnapshot."
+}

@@ -1,0 +1,91 @@
+{
+ "model_version": "findex2025-v2",
+ "sha256": "d1acf2d8ae990f680fdd3fa993720a0d6837f0b57b94374bbd1451de9bf69647",
+ "tolerance": 0.002,
+ "cases": [
+  {
+   "name": "Tunde, cash-only collector, Lagos",
+   "profile": {
+    "country": "NGA",
+    "age": 34,
+    "female": 0,
+    "educ": 2,
+    "inc_q": 2,
+    "emp_in": 1,
+    "urban": 1,
+    "mobile": 1,
+    "internet": 0,
+    "digital_pay": 0
+   },
+   "probabilities": {
+    "account": 0.7998,
+    "borrowed_formal": 0.0264,
+    "saved_formal": 0.1448,
+    "digital_payment": 0.6645
+   }
+  },
+  {
+   "name": "Adaeze, digital household, Lagos",
+   "profile": {
+    "country": "NGA",
+    "age": 29,
+    "female": 1,
+    "educ": 3,
+    "inc_q": 4,
+    "emp_in": 1,
+    "urban": 1,
+    "mobile": 1,
+    "internet": 1,
+    "digital_pay": 1
+   },
+   "probabilities": {
+    "account": 0.9614,
+    "borrowed_formal": 0.1568,
+    "saved_formal": 0.8248,
+    "digital_payment": 0.9463
+   }
+  },
+  {
+   "name": "Rural Kenya, mobile money user",
+   "profile": {
+    "country": "KEN",
+    "age": 45,
+    "female": 1,
+    "educ": 1,
+    "inc_q": 1,
+    "emp_in": 0,
+    "urban": 0,
+    "mobile": 1,
+    "internet": 0,
+    "digital_pay": 1
+   },
+   "probabilities": {
+    "account": 0.7276,
+    "borrowed_formal": 0.1861,
+    "saved_formal": 0.2737,
+    "digital_payment": 0.7117
+   }
+  },
+  {
+   "name": "Ghana, optional fields missing",
+   "profile": {
+    "country": "GHA",
+    "age": 22,
+    "female": 0,
+    "educ": null,
+    "inc_q": null,
+    "emp_in": 1,
+    "urban": 0,
+    "mobile": 0,
+    "internet": 0,
+    "digital_pay": 0
+   },
+   "probabilities": {
+    "account": 0.4371,
+    "borrowed_formal": 0.0207,
+    "saved_formal": 0.0838,
+    "digital_payment": 0.3967
+   }
+  }
+ ]
+}

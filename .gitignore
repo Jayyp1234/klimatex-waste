@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.db
+.venv/
+.pytest_cache/
+.DS_Store
+data/raw/
+data/findex/
+# models/access_model.joblib is NOT ignored: the trained model ships with the repo so the ML service can load it.
+.claude/*.lock

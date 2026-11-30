@@ -1,0 +1,83 @@
+{
+  "source": {
+    "name": "World Bank, Global Findex Database 2025 (individual microdata)",
+    "ref": "WLD_2024_FINDEX_v02_M",
+    "url": "https://microdata.worldbank.org/index.php/catalog/7860",
+    "doi": "https://doi.org/10.48529/bk9n-8r43",
+    "fieldwork_year": 2024
+  },
+  "trained_on": "2026-11-30",
+  "scope": "Sub-Saharan Africa",
+  "rows_in_file": 102954,
+  "economies_in_file": 98,
+  "rows_modelled": 35093,
+  "economies_modelled": 35,
+  "rows_train": 26319,
+  "rows_test": 8774,
+  "target": "Borrowed from a bank, similar financial institution or mobile money provider in the past 12 months",
+  "target_rate_weighted": 0.1221,
+  "shipped_model": "gradient_boosting_calibrated",
+  "metrics": {
+    "logistic": {
+      "auc": 0.806,
+      "brier": 0.0912
+    },
+    "gradient_boosting_calibrated": {
+      "auc": 0.811,
+      "brier": 0.0907
+    },
+    "baseline_brier_predict_base_rate": 0.1072,
+    "logistic_without_digital_pay": {
+      "auc": 0.766,
+      "brier": 0.0948
+    },
+    "nigeria_held_out_country": {
+      "auc": 0.721,
+      "n": 1000
+    },
+    "calibration_mean_abs_gap": 0.0126,
+    "within_country_auc": {
+      "median": 0.761,
+      "min": 0.599,
+      "max": 0.978
+    }
+  },
+  "digital_pay_lift_pp": 13.3,
+  "cutoff": 0.1065,
+  "top_drivers": [
+    {
+      "feature": "digital_pay",
+      "label": "Made or received a digital payment",
+      "auc_drop": 0.1645
+    },
+    {
+      "feature": "country",
+      "label": "Country",
+      "auc_drop": 0.0518
+    },
+    {
+      "feature": "internet",
+      "label": "Uses the internet",
+      "auc_drop": 0.0165
+    },
+    {
+      "feature": "age",
+      "label": "Age",
+      "auc_drop": 0.0089
+    },
+    {
+      "feature": "mobile",
+      "label": "Has a mobile phone",
+      "auc_drop": 0.0055
+    }
+  ],
+  "model_file_kb": 216.8,
+  "notes": [
+    "Associations in survey data, not causal effects.",
+    "The pooled AUC is helped by differences between countries; see within_country_auc for the harder test.",
+    "The formal borrowing questions were not asked in 42 mostly high-income economies, so they are left out.",
+    "Survey weights are scaled within each economy, so each economy counts about equally, not by population.",
+    "Mobile money loans are only possible for mobile money users, so the digital-payments link is partly built in.",
+    "The cutoff is the median predicted probability, a relative line, not a lending rule."
+  ]
+}

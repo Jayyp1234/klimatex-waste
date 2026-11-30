@@ -1,0 +1,36 @@
+country,economy,n_test,auc,actual,predicted,outcome
+GHA,Ghana,250,0.87,0.662,0.647,saved_formal
+ZMB,Zambia,250,0.773,0.601,0.502,saved_formal
+SEN,Senegal,250,0.85,0.592,0.542,saved_formal
+UGA,Uganda,250,0.822,0.527,0.505,saved_formal
+KEN,Kenya,250,0.757,0.508,0.537,saved_formal
+NAM,Namibia,250,0.813,0.452,0.435,saved_formal
+NGA,Nigeria,250,0.856,0.42,0.439,saved_formal
+BWA,Botswana,250,0.818,0.395,0.369,saved_formal
+LSO,Lesotho,255,0.833,0.389,0.355,saved_formal
+GAB,Gabon,250,0.64,0.361,0.373,saved_formal
+CIV,Cote d'Ivoire,250,0.872,0.348,0.344,saved_formal
+BFA,Burkina Faso,250,0.788,0.322,0.327,saved_formal
+COG,"Congo, Rep.",250,0.758,0.32,0.296,saved_formal
+CMR,Cameroon,250,0.786,0.317,0.296,saved_formal
+SWZ,Eswatini,263,0.764,0.31,0.298,saved_formal
+TGO,Togo,250,0.846,0.309,0.309,saved_formal
+ZAF,South Africa,250,0.718,0.3,0.375,saved_formal
+MWI,Malawi,250,0.838,0.292,0.332,saved_formal
+MUS,Mauritius,250,0.72,0.28,0.322,saved_formal
+LBR,Liberia,250,0.86,0.266,0.287,saved_formal
+MLI,Mali,251,0.805,0.263,0.293,saved_formal
+GMB,"Gambia, The",252,0.823,0.242,0.264,saved_formal
+BEN,Benin,250,0.731,0.241,0.251,saved_formal
+GIN,Guinea,250,0.862,0.236,0.255,saved_formal
+COD,"Congo, Dem. Rep.",250,0.901,0.222,0.253,saved_formal
+SLE,Sierra Leone,250,0.886,0.211,0.218,saved_formal
+ETH,Ethiopia,251,0.818,0.21,0.27,saved_formal
+TZA,Tanzania,250,0.741,0.208,0.31,saved_formal
+MOZ,Mozambique,252,0.804,0.202,0.19,saved_formal
+COM,Comoros,250,0.779,0.166,0.196,saved_formal
+ZWE,Zimbabwe,250,0.868,0.166,0.141,saved_formal
+MRT,Mauritania,250,0.861,0.146,0.134,saved_formal
+TCD,Chad,250,0.658,0.115,0.152,saved_formal
+MDG,Madagascar,250,0.87,0.103,0.108,saved_formal
+NER,Niger,250,0.928,0.057,0.052,saved_formal

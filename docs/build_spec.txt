@@ -1,0 +1,281 @@
+KlimateX Waste — Product and Build Spec
+In one paragraph
+KlimateX Waste is a recycling wallet with a climate grade. Households and small businesses sort their waste into seven classes; a collector weighs each bag on pickup; the app photographs it, checks the sorting with AI, pays the household per kilo into an Access Bank wallet, and gives every bag an A–G Waste Climate Grade showing how much CO₂ it avoided. That verified record becomes finance: a Green Credit Score that lets collectors and small recyclers borrow for tricycles, balers and shredders, and a traceable supply of plastic and carbon credits that producers can buy to meet Nigeria's Extended Producer Responsibility (EPR) rules.
+Recycling apps in Lagos already pay people for waste. Our X-factor is that we tell people what their waste does to the climate, grade it, and turn that grade into money and credit. It answers the Finance track directly: it expands access to finance for informal waste businesses while rewarding responsible consumption and resource-efficient production.
+"KlimateX Waste" is a working name; rename freely.
+The problem
+Lagos throws away value and climate harm in the same bag, and the people who could recover it can't get finance to grow.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  Fact                                     Figure                                                        Source
+  ---------------------------------------- ------------------------------------------------------------- ------------------------------------------------
+  Solid waste generated in Lagos           ~15,000 t a day (5.5m t a year)                               Lagos waste authority, via Mongabay (Feb 2026)
+  Share that is organic (food, garden)     Nearly half: ~6,500 t a day                                   LAWMA (Sep 2025)
+  Share that is recyclable                 ~40%                                                          World Bank (2024), via Mongabay
+  Share actually recovered for recycling   No more than 12%; ~6,000 t of recyclables thrown away daily   Mongabay (Feb 2026)
+  Share unmanaged (dumped or burned)       More than 60%                                                 Mongabay (Feb 2026)
+  MSMEs without formal credit              ~80%                                                          National Credit Guarantee Company (Jul 2025)
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+Three gaps we close:
+1.  An awareness gap. People don't know which waste does the most climate harm. Rotting food in a dumpsite releases methane; burned plastic releases fossil CO₂ and black carbon. Nobody shows a household what their bag does.
+2.  A finance gap. Collectors, aggregators and small recyclers run cash businesses with no records, so banks can't lend to them for the equipment that would let them grow.
+3.  A trust gap. From 2026, producers must take responsibility for their plastic under NESREA's National Environmental (Plastic Waste Control) Regulations, 2026 — including at least 25% recycled PET in PET packaging by January 2028. They need traceable proof of collection and recycling, which today's informal chain can't provide.
+Existing apps (e.g. CyclexAfrica in Anambra, Pakam and Ecobarter in Lagos) already connect households with collectors and pay for recyclables. CyclexAfrica also tracks environmental impact. What none of them does is grade each bag by its climate effect class by class, teach the household why, and turn that verified record into credit.
+Who uses it
+Five users, one shared record. Build one app with role-based views, plus a web dashboard for lenders and producers.
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  User                           Example                              What they do in the app                                         What they get
+  ------------------------------ ------------------------------------ --------------------------------------------------------------- ---------------------------------------------------------------------
+  Household or shop              A Surulere family; a restaurant      Sorts waste into the 7 classes, books a pickup                  Cash per kilo, an A–G Waste Climate Grade, tips to improve it
+  Collector                      Tricycle or cart operator            Weighs and photographs each bag, pays the household instantly   Pay per pickup, a Green Credit Score, loans for a tricycle or scale
+  Aggregator or recycler (SME)   A PET flake processor in Ikorodu     Receives, weighs and logs loads; records sales to recyclers     Verified supply records, a Green Credit Score, equipment loans
+  Lender                         Access Bank                          Sees credit scores and cash-flow history                        A new, data-backed green loan book
+  Producer or credit buyer       A drinks brand meeting EPR targets   Buys traceable recovered tonnes or credits                      Proof of collection and recycling, by class, area and month
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Design rule: the household screen must be understandable in 10 seconds. One big grade letter, one naira amount, one tip. Everything else is one tap deeper.
+How it works
+[bin to bank · 4 field steps, 5 finance outcomes]
+bin to bank · 4 field steps, 5 finance outcomes
+The top row is what the household and collector experience in under two minutes. Everything below it is built from the same verified record, so one weighed bag feeds every finance product. The dashed box is the future step that needs project registration and an independent audit.
+The X-factor: classes, emissions and the A–G grade
+Every bag gets a grade from A to G, using the same bands as a home energy certificate, so the user instantly knows whether their waste helps or harms the climate. The grade is computed from published IPCC defaults for open dumpsites and open burning, which is what actually happens to unmanaged waste in Lagos, not from US landfill figures.
+The seven waste classes
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  #     Class                      Lagos examples                        Main climate harm if not sorted                         Best route
+  ----- -------------------------- ------------------------------------- ------------------------------------------------------- ---------------------
+  1     🟢 Organic                 Food scraps, peels, garden waste      Rots in dumpsites → methane                             Compost or biogas
+  2     🔵 Plastics                Sachets, PET bottles, nylon bags      Often burned in the open → fossil CO₂, black carbon     Recycle
+  3     🟤 Paper and cardboard     Cartons, newspapers, boxes            Rots in dumpsites → methane                             Recycle
+  4     ⚪ Metals                  Drink cans, tins, scrap               Little direct harm; big savings when recycled           Sell to scrap buyer
+  5     🟡 Glass                   Bottles, jars                         Inert                                                   Reuse or recycle
+  6     🔴 E-waste and hazardous   Phones, batteries, bulbs              Toxic leaks and fumes (flagged, not graded on carbon)   Certified handler
+  7     ⚫ Residual                Diapers, sanitary waste, mixed dirt   Mixed methane and burning                               Sanitary disposal
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+Emission factors (kg CO₂e per kg of waste)
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Class                 Dumped              Burned in the open   Best route                  How it's derived
+  --------------------- ------------------- -------------------- --------------------------- ------------------------------------------------------------------------
+  Organic (food)        0.84                —                    Compost 0.18; biogas 0.02   IPCC dumpsite equation; compost and biogas factors from IPCC Table 4.1
+  Organic (garden)      1.12                —                    Compost 0.18                IPCC dumpsite equation, DOC 0.20
+  Plastics              ~0                  1.82                 Recycle 0                   IPCC open-burning equation
+  Paper and cardboard   2.24                0.23                 Recycle 0                   IPCC dumpsite and open-burning equations
+  Metals, glass         0                   0                    Recycle 0                   No decomposable carbon
+  Residual              0.60 (assumption)   —                    Same                        Mixed; refine with Lagos composition data
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+How the dumpsite figure is calculated (IPCC 2006, Vol. 5, Ch. 3), for 1 kg of food waste:
+CH_4 = W ×DOC ×DOC_f ×MCF ×F ×1612 = 1 ×0.15 ×0.5 ×0.6 ×0.5 ×1612 = 0.030 kg
+CO_2e = 0.030 ×28 = 0.84 kg per kg
+DOC (degradable organic carbon) is 0.15 for food, 0.20 for garden waste and 0.40 for paper; DOCf = 0.5; F = 0.5. MCF = 0.6 is the IPCC value for uncategorised disposal sites (0.4 for shallow, 0.8 for deep unmanaged dumps) — store it as a parameter. GWP uses IPCC AR5 values (methane 28, nitrous oxide 265), the ones Paris Agreement reporting uses.
+How the open-burning figure is calculated (IPCC 2006, Vol. 5, Ch. 5), for 1 kg of plastic: fossil CO₂ = 1.0 dry matter × 0.75 carbon × 1.0 fossil share × 0.58 oxidised × 44/12 = 1.60 kg, plus methane (6.5 g/kg × 28 = 0.18) and nitrous oxide (0.15 g/kg × 265 = 0.04) = 1.82 kg CO₂e.
+Plastic baseline: what share of unsorted plastic gets burned in Lagos isn't published. Use a parameter burn_share (default 0.5, so plastic's baseline is 0.91 kg/kg), and say so in the pitch.
+The grade: two numbers, like an energy certificate
+1. Waste Climate Grade (A–G): how well the household handles its own waste.
+Score = 100 ×E_baseline - E_actualE_baseline - E_best
+E_baseline: the same kilos, all in one bag — dumped, with plastics partly burned.
+-   E_actual: what actually happened, from the weighed, photo-checked pickups.
+-   E_best: every class on its best route.
+-   Bands, same as the energy certificate: A 92–100, B 81–91, C 69–80, D 55–68, E 39–54, F 21–38, G 1–20.
+Because the score compares a household with its own best possible result, a family of eight and a single person are graded fairly. Compute it per pickup and as a rolling 90-day grade.
+2. Waste Footprint: how much waste you make. E_actual ÷ people in the household, in kg CO₂e per person per month. This rewards producing less waste in the first place, which the grade alone doesn't.
+Sorting quality: any kilos the AI or collector marks as wrongly sorted are moved to Residual before scoring. Bad sorting lowers both the payout and the grade, which is the incentive we want.
+What we deliberately keep out of the grade: recycling also saves emissions upstream (making new aluminium or paper is energy-heavy). Those lifecycle savings are real but are global averages, so we show them separately as a bonus line ("you also saved 35 kg CO₂e upstream") using US EPA WARM v16 recycling factors (e.g. −10.07 kg per kg for aluminium cans, −1.03 for mixed plastics), not inside the grade.
+Worked example: a Lagos family of five, 60 kg a month
+Assumed mix: 27 kg food, 7 kg plastics, 6 kg paper and cardboard, 2 kg cans, 2 kg glass, 16 kg residual. Baseline = 52.1 kg CO₂e; best = 14.5 kg CO₂e.
+  -------------------------------------------------------------------------------------
+  What the family does                              Monthly emissions   Score   Grade
+  ------------------------------------------------- ------------------- ------- -------
+  Everything in one bag                             52.1 kg CO₂e        0       G
+  Sells plastics, cans and cartons to a collector   32.3 kg CO₂e        53      E
+  …and composts food waste                          14.5 kg CO₂e        100     A
+  -------------------------------------------------------------------------------------
+The lesson the app teaches: in Lagos, composting food waste is the single biggest climate win, because half of all waste is organic and it releases methane in dumpsites. Recycling plastic matters most for pollution and burning. The certificate shows both: the grade for climate, and "kg of plastic kept out of drains and fires" as a separate impact line.
+On the certificate (household view): current grade G → potential A, with two steps: "Sort plastics, cans and cartons → E" and "Compost food waste → A".
+The finance layer
+This is what makes it a Finance track entry, not just a recycling app. Five products sit on top of the same verified waste record.
+1. Waste Wallet (payments)
+-   Every weighed, photo-checked bag pays the household per kilo, per class, instantly, into an Access Bank wallet.
+-   Prices per class live in a config table updated from aggregator offtake prices, never hard-coded. Well-sorted bags earn a small bonus; contaminated kilos are paid at the residual rate.
+-   The collector pays from a pre-funded float in their own wallet and is reimbursed when they sell to the aggregator. Every transfer has an idempotency key; amounts are stored in kobo as integers.
+2. Green Savings (responsible consumption)
+-   Users can switch on auto-save: a set share of every payout goes into a savings pot.
+-   Households with grade C or better get a small bonus on savings, nudging both better sorting and saving.
+3. Green Credit Score (access to finance)
+Collectors and small aggregators have no formal records, so banks can't lend to them. Our ledger gives them one. A score from 0 to 100, recalculated weekly:
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Factor                                                       Weight   Why it matters to a lender
+  ------------------------------------------------------------ -------- ---------------------------------------------------------------------------------------
+  Verified volume (kg per week, last 12 weeks)                 30%      Size of the business
+  Consistency (weeks active, variance)                         20%      Stability of income
+  Payment reliability (households paid on time, no disputes)   15%      Honesty and cash management
+  Sorting quality of loads delivered                           15%      Value of the material, and our X-factor: environmental performance priced into credit
+  Climate impact delivered (kg CO₂e avoided)                   10%      Aligns lending with sustainability
+  Repayment history on KlimateX loans                          10%      Direct credit behaviour (starts neutral)
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------
+Start with this transparent weighted score (explainable to judges and users). Once there is repayment data, train a gradient-boosted model on it and keep the weighted score as a fallback and for explanations.
+4. Asset loans with automatic repayment
+-   What they finance: tricycles, digital scales, balers, shredders, compost bins for households.
+-   Repayment is a share of each sale, deducted automatically when the aggregator or recycler pays the collector through the platform. When volume falls, repayments fall with it, which suits informal income.
+-   Partner: Access Bank (or any lender) funds the loan; KlimateX supplies the score, collects the repayments and reports performance.
+5. Producer and credit marketplace (who ultimately pays)
+Producers covered by NESREA's 2026 plastic regulations need traceable proof. We sell them three things, in order of readiness:
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Product                           Unit                                                                                          Status                                            Standard
+  --------------------------------- --------------------------------------------------------------------------------------------- ------------------------------------------------- -----------------------------------------------------------------------------------------------
+  Traceable recovery certificates   Kg of plastic by type, area and month, with photo and weight evidence                         Ready in the prototype                            Our ledger; for EPR reporting to NESREA and producer responsibility organisations
+  Plastic credits                   1 credit = 1 tonne collected (Waste Collection Credit) or recycled (Waste Recycling Credit)   After project registration and audit              Verra Plastic Waste Reduction Standard (plastic credits, not carbon credits)
+  Carbon credits from composting    1 credit = 1 tCO₂e of methane avoided                                                         After registration, validation and verification   UN CDM small-scale methodology AMS-III.F, "Avoidance of methane emissions through composting"
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Accuracy rule for the pitch: the household grade measures climate impact; only tonnes that pass a registered methodology and an independent audit become credits. Keep both numbers on screen and never call the first one "credits".
+How KlimateX earns
+  ----------------------------------------------------------------------------------------------------------------------------
+  Revenue                   Who pays                           Notes
+  ------------------------- ---------------------------------- ---------------------------------------------------------------
+  Margin on material        Recyclers and aggregators          Difference between price paid to households and offtake price
+  Traceability fee          Producers (EPR)                    Per tonne of certified recovery
+  Lending fee               Access Bank and lenders            Per loan scored and serviced
+  Credit sales commission   Plastic and carbon credit buyers   Share of each credit sold, once registered
+  ----------------------------------------------------------------------------------------------------------------------------
+All prices and percentages are to be set in config and tested in a pilot; don't present them as market prices.
+The AI and data layer
+The hackathon expects real AI and real data, so the AI does three concrete jobs. Each must work in the demo.
+Job 1: Sorting check from a photo (computer vision)
+-   What it does: the collector photographs each bag at pickup. The model predicts the class mix and flags contamination (e.g. food in the plastics bag). The household sees "94% correctly sorted".
+-   Approach: fine-tune a small pretrained image model (e.g. MobileNetV3 or EfficientNet-B0, so it runs on a phone) on public datasets mapped to our seven classes, then on 200–500 photos of Lagos waste the team takes itself (sachets and nylon bags are rare in foreign datasets).
+-   Output: class probabilities and a contamination flag. The model never sets the weight; the scale does.
+-   Guardrail: low-confidence predictions go to the collector to confirm. The model assists; it doesn't decide alone.
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Dataset                       Size             Labels                                                       Licence            Use
+  ----------------------------- ---------------- ------------------------------------------------------------ ------------------ ------------------------------------------
+  TrashNet                      ~2,500 images    6 classes (glass, paper, cardboard, plastic, metal, trash)   MIT                Base training
+  TACO                          1,500 images     28 categories, 60 subcategories, segmented                   MIT                Litter in real settings
+  Garbage Dataset V2 (Kaggle)   ~19,800 images   10 classes                                                   Check before use   Extra variety, incl. organic and e-waste
+  Team's own Lagos photos       200–500 images   Our 7 classes                                                Ours               Local fine-tuning and test set
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Report accuracy and a confusion matrix on the Lagos test set, not only on the public data.
+Job 2: Climate grade and impact engine (data science)
+-   Deterministic: the IPCC factors and formulas in the section above, applied to weighed kilos.
+-   All factors in one versioned parameter table (MCF, burn share, GWP values), so judges can see exactly what was assumed and change it.
+-   Deliver it as a Jupyter notebook as well as an API, because the hackathon asks for notebooks.
+Job 3: Green Credit Score and fraud checks (machine learning plus rules)
+-   Score: the weighted score above, plus an explainer ("your score rose because your weekly volume was steady for 8 weeks").
+-   Fraud checks before any payout or credit counts:
+  ---------------------------------------------------------------------------------------
+  Check                                                   Catches
+  ------------------------------------------------------- -------------------------------
+  Weight vs photo (very heavy for what the photo shows)   Water or stones added to bags
+  Same photo or near-duplicate image hash                 Re-used photos
+  GPS and time of pickup vs the household's address       Fake pickups
+  Mass balance: kg collected vs kg sold to aggregators    Inflated collection
+  Unusual spikes per household or collector               Gaming payouts
+  Same bag scanned twice (bag QR code)                    Double counting
+  ---------------------------------------------------------------------------------------
+Synthetic data for the demo (be upfront about it)
+Generate ~2,000 households and ~50 collectors in Lagos with realistic weekly waste using the IPCC Western Africa composition default (food ~40%, paper ~10%) as the starting mix, plus a few planted fraud cases. Label it synthetic in the dataset, dashboard and pitch.
+Architecture and data model
+Reuse KlimateX's proven pattern: one backend, one database, a mobile app for the field and a web dashboard for institutions. The KlimateX ledger, certificate generator and Access Bank payout code carry over almost unchanged.
+Stack
+  -----------------------------------------------------------------------------------------------------------------------------------
+  Layer                                Choice                                      Why
+  ------------------------------------ ------------------------------------------- --------------------------------------------------
+  Mobile app (household + collector)   React Native (Expo) or Flutter              Camera, GPS, offline queue for weak networks
+  On-device AI                         Image model exported to TFLite / ONNX       Sorting check works without data connection
+  Backend                              Python FastAPI                              Same language as the notebooks and models
+  Database                             Postgres                                    Relational records + ledger
+  Dashboards                           Streamlit (named in the hackathon brief)    Lender, producer and impact views, fast to build
+  Payments                             Access Bank Wallet-as-a-Service sandbox     Wallets, transfers, webhooks
+  Certificates                         HTML-to-PDF with QR code to a verify page   The household's Waste Climate Certificate
+  -----------------------------------------------------------------------------------------------------------------------------------
+Core entities
+  ----------------------------------------------------------------------------------------------------------------------
+  Entity                   Key fields
+  ------------------------ ---------------------------------------------------------------------------------------------
+  Household                id, people_count, area, GPS, wallet_id, consent (date)
+  Collector / Aggregator   id, type, area, wallet_id, KYC status
+  Pickup                   id, household_id, collector_id, time, GPS, bag_qr
+  PickupItem               pickup_id, class (1–7), kg, photo_url, ai_class_probs, contamination_flag, confirmed_class
+  EmissionParams           version, factors per class and route, MCF, burn_share, GWP values
+  GradeSnapshot            household_id, period, E_baseline, E_actual, E_best, score, grade, footprint, params_version
+  Payout                   pickup_id, recipient, amount_kobo, Access txn id, status
+  Sale                     collector_id → aggregator_id, class, kg, price, date
+  CreditScore              entity_id, week, score, factor breakdown
+  Loan / Repayment         borrower, asset, principal, repayment_share, deductions per sale
+  RecoveryLot              class, kg, area, month, linked PickupItems, evidence hashes, buyer (EPR)
+  FraudFlag                object, check, evidence, status
+  LedgerEntry              prev_hash, event, payload, hash (tamper-evident, as in KlimateX)
+  ----------------------------------------------------------------------------------------------------------------------
+Rules to enforce in the database: a PickupItem can belong to only one RecoveryLot (no double selling); every GradeSnapshot stores the params_version it used, so grades can be reproduced; payouts only after a pickup passes fraud checks; ledger rows are insert-only.
+Key API endpoints
+-   POST /pickups — create pickup with items, photos, weights, GPS
+-   POST /classify — return class probabilities and contamination flag for a photo
+-   GET /households/{id}/certificate — current and potential grade, footprint, tips, PDF
+-   GET /collectors/{id}/score — Green Credit Score with factor breakdown
+-   POST /loans/{id}/repayments — automatic deduction on each sale
+-   GET /lots?class=plastic&area=&month= — traceable recovery lots for producers
+-   GET /verify/{lot_or_certificate_id} — public check against the ledger
+Impact metrics
+The hackathon asks for defined metrics. Every one below is computed from the ledger, so the impact dashboard and the pitch use the same numbers.
+  -----------------------------------------------------------------------------------------------------------------------------------------
+  Area          Metric                                                             How it's measured
+  ------------- ------------------------------------------------------------------ --------------------------------------------------------
+  Environment   Kg diverted from dumpsites and burning, by class                   Sum of weighed, sorted PickupItems
+  Environment   kg CO₂e avoided (grade engine)                                     E_baseline − E_actual, IPCC factors
+  Environment   Kg of plastic kept out of drains and fires                         Plastics recovered × burn_share shown separately
+  Environment   Upstream savings (bonus)                                           WARM v16 recycling factors, shown apart from the grade
+  Behaviour     Share of households improving one or more grade bands in 90 days   GradeSnapshot history
+  Behaviour     Average sorting quality                                            Share of kilos correctly sorted
+  Finance       Naira paid to households and collectors                            Sum of Payouts
+  Finance       Collectors and SMEs with a Green Credit Score                      CreditScore count
+  Finance       Loans disbursed, repayment rate                                    Loan and Repayment tables
+  Market        Tonnes delivered to producers as traceable recovery lots           RecoveryLot totals
+  -----------------------------------------------------------------------------------------------------------------------------------------
+Scale illustration for the pitch (clearly labelled): if 10,000 Lagos households each moved from the worked example's grade G to grade A, the avoided emissions would be about 37.6 kg CO₂e per household per month × 10,000 × 12 ≈ 4,500 t CO₂e a year, from the same IPCC factors. Lagos produces ~15,000 t of waste a day, so the ceiling is far higher.
+Build plan, deliverables and judging map
+The one moment the demo must show: a collector weighs and photographs a bag → the AI checks the sorting → the household is paid and its grade jumps from G to E → the collector's Green Credit Score rises → a producer buys the plastic as a traceable lot. Build backwards from that.
+Build order
+1.  Data and engine first: synthetic dataset, IPCC parameter table, grade engine in a notebook with the worked example reproducing G → E → A.
+2.  Sorting model: fine-tune on TrashNet/TACO mapped to 7 classes, then test on the team's Lagos photos; export for mobile.
+3.  Backend and ledger: pickups, payouts (Access sandbox), grade snapshots, fraud checks.
+4.  Apps: collector pickup flow and household certificate screen; Streamlit dashboards for lender, producer and impact.
+5.  Finance: Green Credit Score with explanations, one loan with automatic repayment from sales.
+6.  Polish: demo video (≤ 10 MB), README, slides.
+Hackathon deliverables checklist
+  --------------------------------------------------------------------------------------------------------------------------------
+  #      Required deliverable     What we submit
+  ------ ------------------------ ------------------------------------------------------------------------------------------------
+  1      Project proposal         This document, condensed
+  2      Dataset                  Synthetic households and pickups (labelled synthetic) + Lagos photo set + IPCC parameter table
+  3      Notebooks / scripts      Data generation, EDA, grade engine, model training, credit score
+  4      Machine learning model   Sorting classifier with accuracy and confusion matrix on Lagos photos
+  5      Interactive dashboard    Streamlit: impact, lender and producer views
+  6      Working prototype        Mobile app + backend, live end to end
+  7      GitHub repository        Code, README, architecture and parameter docs
+  8      Impact assessment        The metrics table and scale illustration above
+  9      Final presentation       Slides following problem → solution → demo → impact → business
+  10     Demo video               Under 10 MB (MP4/MOV/MKV), the one demo moment above
+  --------------------------------------------------------------------------------------------------------------------------------
+How it scores on the judging criteria
+  ----------------------------------------------------------------------------------------------------------------------------------
+  Criterion                             Weight   Our answer
+  ------------------------------------- -------- -----------------------------------------------------------------------------------
+  Problem relevance and understanding   20%      Lagos waste and MSME credit data; three clear gaps; users mapped
+  Innovation and creativity             20%      Climate grade per bag, plus waste records turned into credit scores and EPR proof
+  Technical implementation              20%      Working CV model, IPCC-based engine, ledger, live payouts and scoring
+  Impact and scalability                20%      Measured metrics, tonnes and naira, scales with collectors city by city
+  User experience and product design    10%      One letter, one naira figure, one tip on the household screen
+  Presentation and pitch                10%      One live demo moment; honest labels on synthetic data and illustrative prices
+  ----------------------------------------------------------------------------------------------------------------------------------
+Three things never to overclaim on stage: the grade is climate impact, not credits; prices and loan terms are illustrative until a pilot; and the demo data is synthetic apart from the team's own photos.
+Sources
+-   IPCC 2006 Guidelines, Vol. 5 Ch. 2: Waste generation, composition and management data — DOC values, Africa composition defaults
+-   IPCC 2006 Guidelines, Vol. 5 Ch. 3: Solid waste disposal — MCF, DOCf, F, methane equation
+-   IPCC 2006 Guidelines, Vol. 5 Ch. 4: Biological treatment — composting and biogas factors
+-   IPCC 2006 Guidelines, Vol. 5 Ch. 5: Incineration and open burning — open-burning oxidation, CH₄ and N₂O factors
+-   Australian Clean Energy Regulator: global warming potentials (AR5)
+-   US EPA WARM v16 documentation (Dec 2023) — recycling bonus factors
+-   Mongabay: Recycling startups test limits of private solutions in Lagos (Feb 2026)
+-   LAWMA: over half of Lagos daily waste is organic (Sep 2025)
+-   Nairametrics: NCGC — 80% of Nigerian MSMEs lack formal credit (Jul 2025)
+-   ThisDay: Nigeria makes producers responsible for end-of-life plastic (Sep 2026)
+-   Verra Plastic Program FAQ
+-   UNFCCC CDM AMS-III.F: Avoidance of methane emissions through composting
+-   CyclexAfrica profile (StartupList Africa)
+-   Waste datasets review (GitHub)

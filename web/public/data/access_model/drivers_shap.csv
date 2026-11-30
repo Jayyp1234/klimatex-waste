@@ -1,0 +1,11 @@
+feature,mean_abs_shap,key
+Made or received a digital payment,0.8178,digital_pay
+Country,0.3463,country
+Uses the internet,0.1898,internet
+Age,0.1499,age
+Has a mobile phone,0.1436,mobile
+In the workforce,0.105,emp_in
+Education level,0.0673,educ
+Urban or rural,0.0557,urban
+Household income quintile,0.0406,inc_q
+Sex,0.0162,female

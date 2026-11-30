@@ -1,0 +1,36 @@
+country,economy,n_test,auc,actual,predicted,outcome
+KEN,Kenya,250,0.879,0.9,0.888,account
+MUS,Mauritius,250,0.711,0.894,0.889,account
+GHA,Ghana,250,0.852,0.8,0.815,account
+ZAF,South Africa,250,0.675,0.792,0.818,account
+ZMB,Zambia,250,0.819,0.767,0.731,account
+SEN,Senegal,250,0.872,0.736,0.735,account
+NAM,Namibia,250,0.871,0.729,0.696,account
+UGA,Uganda,250,0.79,0.701,0.727,account
+NGA,Nigeria,250,0.793,0.683,0.63,account
+LSO,Lesotho,255,0.767,0.651,0.617,account
+SWZ,Eswatini,263,0.701,0.637,0.636,account
+TZA,Tanzania,250,0.833,0.636,0.582,account
+GAB,Gabon,250,0.703,0.617,0.685,account
+CMR,Cameroon,250,0.888,0.586,0.57,account
+CIV,Cote d'Ivoire,250,0.751,0.585,0.559,account
+MOZ,Mozambique,252,0.851,0.58,0.479,account
+BWA,Botswana,250,0.791,0.556,0.624,account
+COG,"Congo, Rep.",250,0.815,0.554,0.577,account
+MWI,Malawi,250,0.834,0.552,0.481,account
+TGO,Togo,250,0.794,0.544,0.564,account
+BFA,Burkina Faso,250,0.737,0.518,0.518,account
+MLI,Mali,251,0.808,0.496,0.576,account
+BEN,Benin,250,0.702,0.495,0.561,account
+ZWE,Zimbabwe,250,0.795,0.488,0.518,account
+LBR,Liberia,250,0.783,0.486,0.505,account
+ETH,Ethiopia,251,0.808,0.451,0.482,account
+COM,Comoros,250,0.709,0.434,0.436,account
+GIN,Guinea,250,0.764,0.415,0.351,account
+GMB,"Gambia, The",252,0.736,0.398,0.41,account
+COD,"Congo, Dem. Rep.",250,0.784,0.394,0.372,account
+SLE,Sierra Leone,250,0.749,0.368,0.415,account
+MDG,Madagascar,250,0.81,0.216,0.241,account
+TCD,Chad,250,0.77,0.21,0.215,account
+MRT,Mauritania,250,0.71,0.195,0.298,account
+NER,Niger,250,0.734,0.11,0.169,account

@@ -1,0 +1,5 @@
+# Training and tests for the access model. Same pins as the service, plus the libraries that fit the models.
+-r requirements-ml.txt
+scikit-learn==1.9.1
+httpx==0.29.0
+pytest>=8.0
