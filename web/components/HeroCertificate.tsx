@@ -1,7 +1,7 @@
 import { Fuel, ShieldCheck, Sun, Zap } from "lucide-react";
 import { Co2Text } from "./Co2Text";
 
-/** The KlimateX A–G scale, coloured like an energy label: share of the home's power still from a generator. */
+/** The KlimateX Waste A–G scale, coloured like an energy label: share of the home's power still from a generator. */
 const scale = [
   { grade: "A", colour: "#13693a" },
   { grade: "B", colour: "#2f9246" },

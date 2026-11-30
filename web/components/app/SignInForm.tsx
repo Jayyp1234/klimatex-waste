@@ -112,7 +112,7 @@ export function SignInForm() {
 
       <main className="relative flex flex-col bg-[radial-gradient(circle_at_top_right,#eff5ee,transparent_55%)] px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
-          <Link href="/" aria-label="KlimateX home" className="lg:hidden">
+          <Link href="/" aria-label="KlimateX Waste home" className="lg:hidden">
             <Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} priority className="h-7 w-auto" />
           </Link>
           <Link href="/" className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-body transition hover:bg-mint hover:text-ink">

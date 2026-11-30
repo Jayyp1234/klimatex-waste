@@ -90,7 +90,7 @@ function TelegramChat({ shown, typing }: { shown: number; typing: boolean }) {
           <span className="-ml-1 rounded-full bg-[#007aff] px-[6px] text-[12.5px] font-semibold leading-[18px] text-white">12</span>
         </span>
         <div className="flex-1 text-center">
-          <p className="text-[15.5px] font-semibold leading-tight tracking-[-0.01em]">KlimateX</p>
+          <p className="text-[15.5px] font-semibold leading-tight tracking-[-0.01em]">KlimateX Waste</p>
           <p className="text-[12.5px] leading-tight text-[#8e8e93]">{typing ? <span className="text-[#007aff]">typing…</span> : "bot"}</p>
         </div>
         <span className="flex w-[74px] justify-end">
@@ -219,7 +219,7 @@ function WhatsAppChat({ shown, typing }: { shown: number; typing: boolean }) {
         <Image src="/images/bot-avatar.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
         <div className="ml-0.5 min-w-0 flex-1">
           <p className="flex items-center gap-1 text-[15.5px] font-medium leading-tight">
-            KlimateX
+            KlimateX Waste
             <svg aria-label="Verified business" viewBox="0 0 18 18" className="h-[15px] w-[15px]">
               <path fill="#25d366" d="M9 0l2.1 1.6 2.6-.2.9 2.5 2.4 1.1-.4 2.6L18 9.7l-1.4 2.2.4 2.6-2.4 1.1-.9 2.5-2.6-.2L9 19.5 6.9 17.9l-2.6.2-.9-2.5L1 14.5l.4-2.6L0 9.7l1.6-2.1-.4-2.6 2.4-1.1.9-2.5 2.6.2Z" transform="scale(.92)" />
               <path d="m5.3 9 2.4 2.4 4.8-4.8" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -236,7 +236,7 @@ function WhatsAppChat({ shown, typing }: { shown: number; typing: boolean }) {
       <div className="kx-wa-wallpaper relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden px-2.5 pb-1.5 pt-2">
         <p className="mx-auto mb-1.5 rounded-[7px] bg-white px-2.5 py-[3px] text-[12px] text-[#54656f] shadow-[0_1px_0.5px_rgb(11_20_26/0.13)]">Today</p>
         <p className="mx-auto mb-2 max-w-[94%] rounded-[7px] bg-[#ffeecd] px-2.5 py-[5px] text-center text-[11.5px] leading-snug text-[#54656f]">
-          🔒 Messages are end-to-end encrypted. KlimateX can only read your home records; it can&apos;t move money.
+          🔒 Messages are end-to-end encrypted. KlimateX Waste can only read your home records; it can&apos;t move money.
         </p>
         {list.map((m, i) => {
           const first = list[i - 1]?.side !== m.side;
@@ -541,7 +541,7 @@ export function ChatChannels() {
             Ask about your home in <span className="text-forest">the chat apps you already use</span>
           </h2>
           <p className="mt-3 text-[16px] leading-[1.55] text-body">
-            Type or send a voice note in English, Pidgin, Yorùbá, Igbo or Hausa. KlimateX answers from your home&apos;s own records, sends your Home Energy Certificate as a PDF, and tells you the moment a payout lands. It can only read; it can&apos;t move money.
+            Type or send a voice note in English, Pidgin, Yorùbá, Igbo or Hausa. KlimateX Waste answers from your home&apos;s own records, sends your Home Energy Certificate as a PDF, and tells you the moment a payout lands. It can only read; it can&apos;t move money.
           </p>
         </div>
 
@@ -549,7 +549,7 @@ export function ChatChannels() {
           {/* Telegram */}
           <div className="flex flex-col items-center">
             <div ref={tgRef} className="w-full">
-              <IPhone label="A Telegram chat with the KlimateX bot on an iPhone: a voice note answered in Pidgin, then the home card">
+              <IPhone label="A Telegram chat with the KlimateX Waste bot on an iPhone: a voice note answered in Pidgin, then the home card">
                 <TelegramChat shown={tgShown} typing={tgTyping} />
               </IPhone>
             </div>
@@ -578,7 +578,7 @@ export function ChatChannels() {
           {/* WhatsApp */}
           <div className="flex flex-col items-center">
             <div ref={waRef} className="w-full">
-              <AndroidPhone label="A preview of KlimateX on WhatsApp on an Android phone: a payout alert, tips to earn more in Pidgin, and the certificate PDF">
+              <AndroidPhone label="A preview of KlimateX Waste on WhatsApp on an Android phone: a payout alert, tips to earn more in Pidgin, and the certificate PDF">
                 <WhatsAppChat shown={waShown} typing={waTyping} />
               </AndroidPhone>
             </div>

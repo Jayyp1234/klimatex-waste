@@ -246,7 +246,7 @@ const FAQ = [
   ["Why is a pickup being checked?", "Every pickup is checked before money moves: the weight, the photo and the place. If something looks unusual, our team looks at it first. Nothing is lost. You're paid as soon as it's cleared."],
   ["Why did I earn less than I expected?", "The scale sets the weight, not the app. If other waste was mixed into a sorted bag, that part is paid at a lower rate. Prices in this pilot are illustrative."],
   ["Is this real money and real data?", "This is a pilot. The pickup data you see is synthetic and labelled as such, and payments run through a bank sandbox."],
-  ["Who can see my data?", "You, the collector who serves you and KlimateX. Buyers of recycled material see totals and collection records, never your name or phone number."],
+  ["Who can see my data?", "You, the collector who serves you and KlimateX Waste. Buyers of recycled material see totals and collection records, never your name or phone number."],
 ];
 
 export function HelpPage() {

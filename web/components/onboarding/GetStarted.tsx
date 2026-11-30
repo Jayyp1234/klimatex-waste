@@ -368,12 +368,12 @@ export function GetStarted() {
       <section>
         <HeroIllustration className="-mx-2 mb-6 h-auto w-[calc(100%+16px)] max-w-[480px] sm:mx-0 sm:w-full" />
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-leaf">For families in Lagos</p>
-        <Heading sub="KlimateX reads your solar inverter, counts the petrol your generator no longer burns, and pays your family for the carbon it keeps out of the air.">
+        <Heading sub="KlimateX Waste reads your solar inverter, counts the petrol your generator no longer burns, and pays your family for the carbon it keeps out of the air.">
           Solar that pays your family back
         </Heading>
         <div className="mt-8 space-y-3">
           <Choice icon={<Sun size={22} />} title="Get started" body="Find solar for your home, or link the solar you already have. No sign-up until you've seen what you get." onClick={() => go("triage")} />
-          <Choice icon={<CircleHelp size={22} />} title="What is KlimateX?" body="How it works, in four steps." onClick={() => go("explain")} />
+          <Choice icon={<CircleHelp size={22} />} title="What is KlimateX Waste?" body="How it works, in four steps." onClick={() => go("explain")} />
           <Link
             href={links.signIn}
             className="group flex w-full items-center gap-4 rounded-2xl border border-line bg-white p-4 text-left transition duration-200 hover:-translate-y-px hover:border-forest/40 hover:bg-[#fafcf9] hover:shadow-[0_12px_28px_-22px_rgb(11_63_42/0.5)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf/30 motion-reduce:hover:translate-y-0 sm:p-5"
@@ -392,7 +392,7 @@ export function GetStarted() {
     screen = (
       <section>
         <BackButton onClick={() => go("welcome")} />
-        <Heading>What is KlimateX?</Heading>
+        <Heading>What is KlimateX Waste?</Heading>
         <ol className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="How it works in four steps">
           <span aria-hidden className="absolute left-[12%] right-[12%] top-[34px] hidden border-t-2 border-dashed border-forest/20 sm:block" />
           {HOW_IT_WORKS.map((item, i) => (
@@ -406,7 +406,7 @@ export function GetStarted() {
         </ol>
         <div className="mt-8 space-y-3 text-[15px] leading-relaxed text-body">
           <p>
-            KlimateX connects your home&apos;s solar inverter to a carbon record. Every day it reads how much power your panels made and works out the petrol a generator
+            KlimateX Waste connects your home&apos;s solar inverter to a carbon record. Every day it reads how much power your panels made and works out the petrol a generator
             would have burned to make it.
           </p>
           <p>
@@ -438,7 +438,7 @@ export function GetStarted() {
           <Choice
             art={<NeedSolarArt className="h-[72px] w-[86px] shrink-0" />}
             title="I need solar"
-            body="See every KlimateX installer's packages and prices, with what each one could save you."
+            body="See every KlimateX Waste installer's packages and prices, with what each one could save you."
             onClick={() => {
               setPath("need");
               go("catalog");
@@ -595,7 +595,7 @@ export function GetStarted() {
       <section>
         <BackButton onClick={() => go("triage")} />
         <HaveSolarArt className="mb-4 h-[88px] w-[106px]" />
-        <Heading sub="Link your inverter and KlimateX starts reading it every day.">Your solar can do more for you</Heading>
+        <Heading sub="Link your inverter and KlimateX Waste starts reading it every day.">Your solar can do more for you</Heading>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {perks.map(({ kind, title, body }, i) => (
             <li key={title} className={`flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 ${i === perks.length - 1 ? "sm:col-span-2" : ""}`}>
@@ -651,7 +651,7 @@ export function GetStarted() {
           <InlineError id="signup-phone-error" message={error} />
           {existing && (
             <div role="status" className="rounded-xl border border-forest/20 bg-mint px-4 py-3 text-sm text-ink">
-              <p><strong>{masked}</strong> already has a KlimateX account.</p>
+              <p><strong>{masked}</strong> already has a KlimateX Waste account.</p>
               <Link href={links.signIn} className="mt-1 inline-flex items-center gap-1 font-medium text-leaf hover:underline">Sign in instead <ArrowRight size={14} aria-hidden /></Link>
             </div>
           )}
@@ -738,7 +738,7 @@ export function GetStarted() {
           </div>
           <InlineError message={pinError} />
           <InlineError message={error}>
-            {error.includes("already has a KlimateX account") && (
+            {error.includes("already has a KlimateX Waste account") && (
               <> <Link href={links.signIn} className="font-medium underline">Sign in</Link></>
             )}
           </InlineError>
@@ -941,8 +941,8 @@ export function GetStarted() {
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,#eff5ee,transparent_55%)]">
       <header className="mx-auto flex max-w-[1100px] items-center justify-between gap-4 px-4 pt-5 sm:px-6">
-        <Link href="/" aria-label="KlimateX home">
-          <Image src="/logo.svg" alt="KlimateX" width={130} height={32} priority className="h-7 w-auto" />
+        <Link href="/" aria-label="KlimateX Waste home">
+          <Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} priority className="h-7 w-auto" />
         </Link>
         {!view && (
           <Link href={links.signIn} className="text-sm font-medium text-body hover:text-ink">I have an account</Link>

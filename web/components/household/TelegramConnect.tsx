@@ -6,7 +6,7 @@ import { ApiError } from "@/lib/api";
 import { createTelegramLink, fetchTelegram, unlinkTelegram, type TelegramStatus } from "@/lib/telegram";
 
 /**
- * Connect this home to the KlimateX bot on Telegram. The button opens Telegram with a one-time code,
+ * Connect this home to the KlimateX Waste bot on Telegram. The button opens Telegram with a one-time code,
  * so the family taps Start and the chat is linked; no phone number is matched or shared.
  */
 export function TelegramConnect() {

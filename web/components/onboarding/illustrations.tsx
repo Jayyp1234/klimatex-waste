@@ -138,7 +138,7 @@ export function NeedSolarArt({ className = "" }: { className?: string }) {
   );
 }
 
-/** "I already have solar": a home with panels, linked up to KlimateX. */
+/** "I already have solar": a home with panels, linked up to KlimateX Waste. */
 export function HaveSolarArt({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 80" className={className} aria-hidden focusable="false">
@@ -445,7 +445,7 @@ export function StageScene({ kind, panels, className = "" }: { kind: SpotKind; p
 /** The four steps from sign-up to payout, for the explainer. */
 export const HOW_IT_WORKS: { kind: SpotKind; title: string; body: string }[] = [
   { kind: "package", title: "Choose or link", body: "Pick a solar package, or link the inverter you already have." },
-  { kind: "installer", title: "An installer visits", body: "A KlimateX installer fits your system or checks the one you have." },
+  { kind: "installer", title: "An installer visits", body: "A KlimateX Waste installer fits your system or checks the one you have." },
   { kind: "readings", title: "We read it daily", body: "Your inverter reports what your panels make. We count the petrol you didn't burn." },
   { kind: "payout", title: "You get paid", body: "Checked savings become carbon credits. Half of what buyers pay goes to your family." },
 ];

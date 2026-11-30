@@ -75,7 +75,7 @@ function Sheet({ c, data, qr, issued, validUntil }: { c: Certificate; data: Dash
       <div className="relative flex h-full flex-col px-[64px] pb-[50px] pt-[54px] [&>*]:shrink-0">
         {/* Header */}
         <div className="flex items-start justify-between">
-          <Image src="/logo.svg" alt="KlimateX" width={150} height={36} className="h-[34px] w-auto" />
+          <Image src="/logo.svg" alt="KlimateX Waste" width={150} height={36} className="h-[34px] w-auto" />
           <div className="text-right">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6b7872]">Certificate number</p>
             <p className="font-mono text-[13px] font-semibold">{c.certificate}</p>
@@ -182,11 +182,11 @@ function Sheet({ c, data, qr, issued, validUntil }: { c: Certificate; data: Dash
         {/* Seal and signatures */}
         <div className="mt-auto grid grid-cols-[1fr_auto_1fr] items-end gap-6">
           <div>
-            <p className="font-serif text-[22px] italic text-[#0b3f2a]">KlimateX Operations</p>
+            <p className="font-serif text-[22px] italic text-[#0b3f2a]">KlimateX Waste Operations</p>
             <div className="mt-1 h-px bg-[#10201a]/60" />
             <p className="mt-1.5 text-[10.5px] text-[#6b7872]">Issued {longDate(issued)} · valid to {longDate(validUntil)}</p>
           </div>
-          <svg viewBox="0 0 120 120" className="h-[96px] w-[96px]" aria-label="KlimateX seal">
+          <svg viewBox="0 0 120 120" className="h-[96px] w-[96px]" aria-label="KlimateX Waste seal">
             <circle cx="60" cy="60" r="56" fill="#0b3f2a" />
             <circle cx="60" cy="60" r="50" fill="none" stroke="#c9a227" strokeWidth="1.5" strokeDasharray="2 3" />
             <circle cx="60" cy="60" r="38" fill="none" stroke="#c9a227" strokeWidth="1" />
@@ -202,7 +202,7 @@ function Sheet({ c, data, qr, issued, validUntil }: { c: Certificate; data: Dash
           </div>
         </div>
         <p className="mt-4 text-center text-[9px] leading-snug text-[#6b7872]">
-          KlimateX scale (proposed), not an official rating. Grades follow the metered share of power from a generator. Carbon credited under Gold Standard JUST: Fossil Fuel Generators v1.0 methodology factors; credits are issued and retired by the carbon registry.
+          KlimateX Waste scale (proposed), not an official rating. Grades follow the metered share of power from a generator. Carbon credited under Gold Standard JUST: Fossil Fuel Generators v1.0 methodology factors; credits are issued and retired by the carbon registry.
         </p>
       </div>
     </div>
@@ -232,7 +232,7 @@ export function CertificateDocument({ c, data }: { c: Certificate; data: Dashboa
   }, []);
 
   useEffect(() => {
-    const text = `KlimateX Home Energy Certificate ${c.certificate}\n${data.home.label}, ${data.home.area}, Lagos\nGrade ${c.grade_now} (was ${c.grade_before})\nTrust score ${c.trust_score}/100\nIssued ${issued ?? ""}`;
+    const text = `KlimateX Waste Home Energy Certificate ${c.certificate}\n${data.home.label}, ${data.home.area}, Lagos\nGrade ${c.grade_now} (was ${c.grade_before})\nTrust score ${c.trust_score}/100\nIssued ${issued ?? ""}`;
     QRCode.toString(text, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0b3f2a", light: "#ffffff" } })
       .then(setQr)
       .catch(() => setQr(""));
@@ -243,7 +243,7 @@ export function CertificateDocument({ c, data }: { c: Certificate; data: Dashboa
   /** The browser names the saved PDF after the page title, so use the certificate number. */
   const download = () => {
     const title = document.title;
-    document.title = `KlimateX certificate ${c.certificate}`;
+    document.title = `KlimateX Waste certificate ${c.certificate}`;
     window.print();
     setTimeout(() => { document.title = title; }, 500);
   };

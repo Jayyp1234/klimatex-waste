@@ -194,7 +194,7 @@ function LockedTiles() {
 
 /**
  * What a signed-up family sees until their home is certified: where they are, whose move it is, their estimates,
- * Ask KlimateX, and ways to change their choices, edit their details or cancel. `page` is "assistant" on /app/household/assistant/.
+ * Ask KlimateX Waste, and ways to change their choices, edit their details or cancel. `page` is "assistant" on /app/household/assistant/.
  */
 export function Tracker({
   user,
@@ -289,11 +289,11 @@ export function Tracker({
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-5">
-          <Link href="/" aria-label="KlimateX home" className="shrink-0"><Image src="/logo.svg" alt="KlimateX" width={130} height={32} priority className="h-7 w-auto" /></Link>
+          <Link href="/" aria-label="KlimateX Waste home" className="shrink-0"><Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} priority className="h-7 w-auto" /></Link>
           <nav aria-label="Your sign-up" className="hidden items-center gap-1 sm:flex">
             {[
               { href: BASE, label: "My progress", active: page === "dashboard" },
-              { href: `${BASE}assistant/`, label: "Ask KlimateX", active: page === "assistant" },
+              { href: `${BASE}assistant/`, label: "Ask KlimateX Waste", active: page === "assistant" },
             ].map((l) => (
               <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}
                 className={`rounded-lg px-3 py-2 text-[13.5px] font-medium transition ${l.active ? "bg-mint text-forest" : "text-body hover:bg-mint hover:text-ink"}`}>
@@ -313,7 +313,7 @@ export function Tracker({
       <nav aria-label="Your sign-up" className="flex gap-1 border-t border-line px-4 py-2 sm:hidden">
         {[
           { href: BASE, label: "My progress", active: page === "dashboard" },
-          { href: `${BASE}assistant/`, label: "Ask KlimateX", active: page === "assistant" },
+          { href: `${BASE}assistant/`, label: "Ask KlimateX Waste", active: page === "assistant" },
         ].map((l) => (
           <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}
             className={`flex-1 rounded-lg px-3 py-2 text-center text-[13.5px] font-medium ${l.active ? "bg-forest text-white" : "bg-[#f6f8f5] text-body"}`}>
@@ -501,7 +501,7 @@ export function Tracker({
               {!view.can_change && (
                 <p className="flex items-start gap-2 border-t border-line bg-[#fafbf9] px-5 py-3 text-[13px] text-body">
                   <Lock size={14} className="mt-0.5 shrink-0 text-muted" aria-hidden />
-                  Your quote is accepted and your install is being booked, so your choices are locked. To change them, contact your installer or KlimateX support.
+                  Your quote is accepted and your install is being booked, so your choices are locked. To change them, contact your installer or KlimateX Waste support.
                 </p>
               )}
             </section>
@@ -544,7 +544,7 @@ export function Tracker({
         <LockedTiles />
 
         <p className="flex items-center justify-center gap-1.5 text-center text-[12.5px] text-muted">
-          <Sparkles size={13} aria-hidden /> Questions? Ask KlimateX above, any time. It reads your sign-up but can&apos;t change it.
+          <Sparkles size={13} aria-hidden /> Questions? Ask KlimateX Waste above, any time. It reads your sign-up but can&apos;t change it.
         </p>
       </main>
 

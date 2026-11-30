@@ -140,7 +140,7 @@ function buildNotes(data: Dashboard, alerts: Alert[]): Note[] {
     category: "system",
     severity: "good",
     at: first,
-    title: "Welcome to KlimateX",
+    title: "Welcome to KlimateX Waste",
     body: `Your solar system is connected and your ${home.generator.kva} kVA generator was scrapped. From today, every clean kilowatt-hour counts.`,
     icon: BellRing,
   });
@@ -497,7 +497,7 @@ function Detail({
         )}
 
         {note.kind === "welcome" && (
-          <Link href="/app/household/help/" className={`${primary} w-full`}>How KlimateX works <ArrowRight size={16} /></Link>
+          <Link href="/app/household/help/" className={`${primary} w-full`}>How KlimateX Waste works <ArrowRight size={16} /></Link>
         )}
 
         <div className="flex gap-2 border-t border-line pt-4">

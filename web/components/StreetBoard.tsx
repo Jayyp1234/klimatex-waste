@@ -87,7 +87,7 @@ export function StreetBoard() {
               <p className="mt-1 text-[24px] font-semibold">{homes}</p>
             </div>
             <div className="rounded-2xl border border-line bg-white p-4">
-              <p className="flex items-center gap-2 text-[13px] text-body"><Sun size={15} className="text-leaf" /> On KlimateX solar</p>
+              <p className="flex items-center gap-2 text-[13px] text-body"><Sun size={15} className="text-leaf" /> On KlimateX Waste solar</p>
               <p className="mt-1 text-[24px] font-semibold">{solar}</p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export function StreetBoard() {
         <div className="rounded-2xl border border-line bg-white p-5">
           <p className="flex items-center gap-2 text-[14px] font-semibold"><Info size={16} className="text-leaf" /> How a street is graded</p>
           <p className="mt-2 text-[13px] leading-relaxed text-body">
-            The same A to G scale as a home: how much of the street&rsquo;s power still comes from generators. Homes on KlimateX count at their metered, audited figure. Every other home counts at the generator use measured in the street survey, so unverified data never improves a grade.
+            The same A to G scale as a home: how much of the street&rsquo;s power still comes from generators. Homes on KlimateX Waste count at their metered, audited figure. Every other home counts at the generator use measured in the street survey, so unverified data never improves a grade.
           </p>
           <ul className="mt-3 grid grid-cols-7 gap-1 text-center text-[10.5px] text-muted">
             {SCALE.map((s) => (

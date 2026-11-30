@@ -61,7 +61,7 @@ export function WelcomeSetup() {
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,#eff5ee,transparent_55%)]">
       <header className="mx-auto flex max-w-[640px] items-center justify-between px-5 pt-6">
-        <Image src="/logo.svg" alt="KlimateX" width={130} height={32} priority className="h-7 w-auto" />
+        <Image src="/logo.svg" alt="KlimateX Waste" width={130} height={32} priority className="h-7 w-auto" />
         {!saved && <Link href={HOME} className="text-sm font-medium text-body hover:text-ink">Skip for now</Link>}
       </header>
 
@@ -73,7 +73,7 @@ export function WelcomeSetup() {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-forest text-white"><Check size={28} strokeWidth={2.5} /></span>
             <h1 className="mt-6 text-[30px] font-semibold tracking-[-0.03em] text-ink">You&apos;re all set{displayName ? `, ${displayName}` : ""}</h1>
             <p className="mt-2 max-w-[480px] text-[15px] leading-relaxed text-body">
-              Each month we measure your solar. When your home&apos;s carbon savings are sold, your share is paid automatically. You&apos;ll get a message each time.
+              Each time a collector weighs your sorted waste and the checks pass, you are paid per kilo. You&apos;ll get a message each time.
             </p>
             <dl className="mt-8 divide-y divide-line rounded-2xl border border-line bg-white">
               {[
@@ -96,7 +96,7 @@ export function WelcomeSetup() {
             <Steps current={2} />
             <h1 className="mt-8 text-[30px] font-semibold tracking-[-0.03em] text-ink">Welcome{displayName ? `, ${displayName}` : ""}. Where should we pay you?</h1>
             <p className="mt-2 max-w-[520px] text-[15px] leading-relaxed text-body">
-              Your solar earns money every time your home&apos;s carbon savings are sold. Choose where it goes. You can change this later.
+              You earn per kilo every time a collector weighs your sorted waste. Choose where it goes. You can change this later.
             </p>
             <div className="mt-8">
               {details ? (

@@ -153,7 +153,7 @@ export function AssistantView() {
         <div>
           <h1 className="flex items-center gap-2.5 text-[26px] font-semibold tracking-[-0.02em]">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lime"><Sparkles size={18} /></span>
-            Ask KlimateX
+            Ask KlimateX Waste
           </h1>
           <p className="mt-1 max-w-[560px] text-[15px] text-body">Ask about your solar, payouts, audit or loan, by typing or by voice. Answers come only from your home&rsquo;s records.</p>
         </div>
@@ -192,7 +192,7 @@ export function AssistantView() {
                 {m.reply && (
                   <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-forest/10 pt-2 text-[11.5px] text-body">
                     <span className="font-medium">{m.reply.mode === "model" ? "AI answer" : "Quick answer"} from</span>
-                    {m.reply.sources.length === 0 && <span className="rounded-md bg-white px-1.5 py-0.5">KlimateX help</span>}
+                    {m.reply.sources.length === 0 && <span className="rounded-md bg-white px-1.5 py-0.5">KlimateX Waste help</span>}
                     {m.reply.sources.map((s) => <span key={s} className="rounded-md bg-white px-1.5 py-0.5">{SOURCE_LABELS[s] ?? s}</span>)}
                     <button type="button" onClick={() => speak(plainText(m.content), m.reply!.lang)} className="ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium text-leaf hover:bg-white" aria-label="Read this answer aloud">
                       <Volume2 size={13} /> Listen
@@ -205,7 +205,7 @@ export function AssistantView() {
 
           {busy && (
             <div className="flex justify-start">
-              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-mint px-4 py-3.5" aria-label="KlimateX is answering">
+              <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-mint px-4 py-3.5" aria-label="KlimateX Waste is answering">
                 {[0, 1, 2].map((d) => <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-leaf/60" style={{ animationDelay: `${d * 140}ms` }} />)}
               </div>
             </div>

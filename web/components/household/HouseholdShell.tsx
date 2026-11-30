@@ -67,7 +67,7 @@ type NavItem = { label: string; icon: Icon; href?: string; children?: { label: s
 
 const NAV: NavItem[] = [
   { label: "Dashboard", icon: LayoutDashboard, href: BASE },
-  { label: "Ask KlimateX", icon: Sparkles, href: `${BASE}assistant/` },
+  { label: "Ask KlimateX Waste", icon: Sparkles, href: `${BASE}assistant/` },
   { label: "Monthly message", icon: MessageSquare, href: `${BASE}messages/` },
   {
     label: "Energy",
@@ -203,7 +203,7 @@ function SidebarBody({ path, alerts, home, onNavigate }: { path: string; alerts:
   return (
     <>
       <Link href="/" className="px-2" onClick={onNavigate}>
-        <Image src="/logo.svg" alt="KlimateX" width={140} height={35} priority className="h-7 w-auto" />
+        <Image src="/logo.svg" alt="KlimateX Waste" width={140} height={35} priority className="h-7 w-auto" />
       </Link>
       <p className="mt-1 px-2 text-xs text-muted">Household app</p>
       <div className="mt-7 flex-1 overflow-y-auto">
@@ -323,7 +323,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
-  // A family still signing up gets its tracker, and Ask KlimateX on the assistant page; the rest of the app opens once certified.
+  // A family still signing up gets its tracker, and Ask KlimateX Waste on the assistant page; the rest of the app opens once certified.
   if (user && onboarding) {
     return (
       <Tracker
@@ -406,7 +406,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
                 <Menu size={20} />
               </button>
               <Link href={BASE} aria-label="Dashboard" className="sm:hidden">
-                <Image src="/logo.svg" alt="KlimateX" width={112} height={28} className="h-6 w-auto" />
+                <Image src="/logo.svg" alt="KlimateX Waste" width={112} height={28} className="h-6 w-auto" />
               </Link>
               <div className="hidden sm:block"><Breadcrumbs path={path} /></div>
 

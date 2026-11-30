@@ -100,11 +100,11 @@ function WhatsApp({ text, typing, time, lang }: { text: string | null; typing: b
         <div className="flex items-center gap-2 px-2 pb-2.5 pt-1">
           <ArrowLeft size={22} />
           <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-white">
-            {/* The leaf from the KlimateX logo, cropped from the wordmark. */}
+            {/* The leaf from the KlimateX Waste logo, cropped from the wordmark. */}
             <span className="h-[26px] w-[26px] bg-no-repeat" style={{ backgroundImage: "url(/logo.svg)", backgroundSize: "auto 100%", backgroundPosition: "left center" }} />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="flex items-center gap-1 text-[16.5px] font-medium">KlimateX <BadgeCheck size={15} className="fill-[#25d366] text-[#008069]" /></p>
+            <p className="flex items-center gap-1 text-[16.5px] font-medium">KlimateX Waste <BadgeCheck size={15} className="fill-[#25d366] text-[#008069]" /></p>
             <p className="truncate text-[12.5px] text-white/85">{typing ? "typing…" : "online"}</p>
           </div>
           <Video size={21} className="mx-1.5" />
@@ -116,7 +116,7 @@ function WhatsApp({ text, typing, time, lang }: { text: string | null; typing: b
       <div className="relative flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden bg-[#efeae2] px-2.5 pb-2 pt-3" style={{ backgroundImage: WALLPAPER }}>
         <p className="mx-auto rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-medium uppercase tracking-wide text-[#54656f] shadow-[0_1px_0.5px_rgba(11,20,26,.13)]">Today</p>
         <p className="mx-4 mb-1 flex items-start gap-1.5 rounded-lg bg-[#ffeecd] px-2.5 py-1.5 text-center text-[11.5px] leading-snug text-[#54656f] shadow-[0_1px_0.5px_rgba(11,20,26,.13)]">
-          <Lock size={11} className="mt-[2px] shrink-0" /> Messages are end-to-end encrypted. KlimateX is a verified business account.
+          <Lock size={11} className="mt-[2px] shrink-0" /> Messages are end-to-end encrypted. KlimateX Waste is a verified business account.
         </p>
 
         {typing || !text ? (
@@ -134,7 +134,7 @@ function WhatsApp({ text, typing, time, lang }: { text: string | null; typing: b
               </p>
             </div>
             <div className="mt-[2px] divide-y divide-[#e9edef] overflow-hidden rounded-lg bg-white shadow-[0_1px_0.5px_rgba(11,20,26,.13)]">
-              <p className="flex items-center justify-center gap-1.5 py-2 text-[14px] font-medium text-[#027eb5]"><ExternalLink size={15} /> Open KlimateX</p>
+              <p className="flex items-center justify-center gap-1.5 py-2 text-[14px] font-medium text-[#027eb5]"><ExternalLink size={15} /> Open KlimateX Waste</p>
               <p className="flex items-center justify-center gap-1.5 py-2 text-[14px] font-medium text-[#027eb5]"><Reply size={15} /> Talk to us</p>
             </div>
           </div>
@@ -163,7 +163,7 @@ function Sms({ text, typing, time, lang }: { text: string | null; typing: boolea
           <ArrowLeft size={22} />
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#c2e7ff] text-[15px] font-medium text-[#001d35]">K</span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="text-[17px]">KlimateX</p>
+            <p className="text-[17px]">KlimateX Waste</p>
             <p className="truncate text-[12px] text-[#5f6368]">Text message</p>
           </div>
           <PhoneIcon size={20} className="mx-1" />

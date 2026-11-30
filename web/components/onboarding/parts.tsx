@@ -30,7 +30,7 @@ export function InlineError({ message, id, children }: { message: string; id?: s
 /** How an installer's homes perform on our meters, or that it is new. */
 export function InstallerBadge({ installer }: { installer: Pick<Installer, "metered_homes" | "average_trust_score"> }) {
   if (!installer.metered_homes) {
-    return <span className="inline-flex items-center gap-1 rounded-md bg-[#eef0ec] px-2 py-0.5 text-xs font-medium text-[#41504a]"><Sparkles size={12} aria-hidden /> New on KlimateX</span>;
+    return <span className="inline-flex items-center gap-1 rounded-md bg-[#eef0ec] px-2 py-0.5 text-xs font-medium text-[#41504a]"><Sparkles size={12} aria-hidden /> New on KlimateX Waste</span>;
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-md bg-[#e4f3d5] px-2 py-0.5 text-xs font-medium text-[#27500a]">

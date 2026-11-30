@@ -8,7 +8,7 @@ const SCREENS = [
   { src: "/images/screens/phone-home.webp", label: "Your home", alt: "App home screen: grade B, ₦69,000 saved on petrol, payouts and next payment" },
   { src: "/images/screens/phone-earn.webp", label: "Earn more", alt: "Earn more screen: two tips from the home's own readings" },
   { src: "/images/screens/phone-receipts.webp", label: "Fuel receipts", alt: "Fuel receipts screen: 5 of 12 months added" },
-  { src: "/images/screens/phone-assistant.webp", label: "Ask in 5 languages", alt: "Ask KlimateX: answers about the home and the solar loan" },
+  { src: "/images/screens/phone-assistant.webp", label: "Ask in 5 languages", alt: "Ask KlimateX Waste: answers about the home and the solar loan" },
   { src: "/images/screens/phone-payouts.webp", label: "Payouts", alt: "Payouts screen: total paid, wallet and solar loan" },
 ];
 const INTERVAL_MS = 3400;

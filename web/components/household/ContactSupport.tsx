@@ -197,7 +197,7 @@ export function ContactSupport() {
               {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[13px] text-red-700">{error}</p>}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <p className="text-[12.5px] text-muted">KlimateX will never ask for your PIN or BVN.</p>
+                <p className="text-[12.5px] text-muted">KlimateX Waste will never ask for your PIN or BVN.</p>
                 <button type="submit" disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-xl bg-forest px-5 text-[14px] font-semibold text-white hover:bg-forest-hover disabled:opacity-60">
                   {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Send size={16} />} Send message
                 </button>
@@ -266,7 +266,7 @@ export function ContactSupport() {
               {[
                 { icon: Wrench, title: "Your installer", body: "Repairs, panel cleaning, inverter faults. We book the visit for you." },
                 { icon: Landmark, title: "Access Bank", body: "Loan schedule and wallet questions. Any branch can help." },
-                { icon: MessageSquareText, title: "KlimateX", body: "Payouts, readings, certificates and your account." },
+                { icon: MessageSquareText, title: "KlimateX Waste", body: "Payouts, readings, certificates and your account." },
               ].map((w) => (
                 <li key={w.title} className="flex gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mint text-forest"><w.icon size={16} /></span>

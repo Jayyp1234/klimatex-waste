@@ -24,8 +24,8 @@ function readLang() {
 }
 
 /**
- * "Ask KlimateX" for a family that is still signing up. The AI reads their progress, every package and price,
- * the loan pre-check and how KlimateX works. It can only read: it never changes anything.
+ * "Ask KlimateX Waste" for a family that is still signing up. The AI reads their progress, every package and price,
+ * the loan pre-check and how KlimateX Waste works. It can only read: it never changes anything.
  */
 export function AskKlimatex({ name, full = false }: { name: string; full?: boolean }) {
   const [lang, setLangState] = useState(readLang);
@@ -83,7 +83,7 @@ export function AskKlimatex({ name, full = false }: { name: string; full?: boole
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest text-lime"><Sparkles size={18} aria-hidden /></span>
           <div className="min-w-0">
-            <h2 id="ask-heading" className="text-[16px] font-semibold tracking-tight">Ask KlimateX</h2>
+            <h2 id="ask-heading" className="text-[16px] font-semibold tracking-tight">Ask KlimateX Waste</h2>
             <p className="text-[13px] text-body">Prices, the loan, install day, your progress. Answers come from your sign-up and our price list.</p>
           </div>
         </div>
@@ -98,7 +98,7 @@ export function AskKlimatex({ name, full = false }: { name: string; full?: boole
             </button>
           )}
           {!full && (
-            <Link href="/app/household/assistant/" aria-label="Open Ask KlimateX full screen" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink hover:bg-mint">
+            <Link href="/app/household/assistant/" aria-label="Open Ask KlimateX Waste full screen" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink hover:bg-mint">
               <Expand size={15} aria-hidden />
             </Link>
           )}
@@ -132,7 +132,7 @@ export function AskKlimatex({ name, full = false }: { name: string; full?: boole
               {m.reply && (
                 <p className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-forest/10 pt-2 text-[11.5px] text-body">
                   <span className="font-medium">{m.reply.mode === "model" ? "AI answer" : "Quick answer"} from</span>
-                  {m.reply.sources.length === 0 && <span className="rounded-md bg-white px-1.5 py-0.5">KlimateX help</span>}
+                  {m.reply.sources.length === 0 && <span className="rounded-md bg-white px-1.5 py-0.5">KlimateX Waste help</span>}
                   {m.reply.sources.map((s) => <span key={s} className="rounded-md bg-white px-1.5 py-0.5">{SOURCE_LABELS[s] ?? s}</span>)}
                 </p>
               )}
@@ -142,7 +142,7 @@ export function AskKlimatex({ name, full = false }: { name: string; full?: boole
 
         {busy && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-mint px-4 py-3.5" role="status" aria-label="KlimateX is answering">
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-mint px-4 py-3.5" role="status" aria-label="KlimateX Waste is answering">
               {[0, 1, 2].map((d) => <span key={d} className="kx-dot h-2 w-2 rounded-full bg-leaf/70" style={{ animationDelay: `${d * 150}ms` }} />)}
             </div>
           </div>

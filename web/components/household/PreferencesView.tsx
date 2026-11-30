@@ -166,7 +166,7 @@ export function PreferencesView() {
     <>
       <PageHeader
         title="Preferences"
-        description="Choose your language and how KlimateX keeps you posted."
+        description="Choose your language and how KlimateX Waste keeps you posted."
         actions={
           <span className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-opacity ${saved ? "bg-mint text-forest opacity-100" : "opacity-0"}`} aria-live="polite">
             <Check size={15} /> Saved

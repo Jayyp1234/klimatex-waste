@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import {
@@ -202,7 +201,7 @@ export function ProfileView() {
         {/* Home and system */}
         <section className="overflow-hidden rounded-3xl border border-line bg-white">
           <div className="relative h-44 sm:h-52">
-            <Image src="/images/hero-home.webp" alt="" fill sizes="(min-width: 1280px) 760px, 100vw" className="object-cover object-[60%_40%]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-forest via-leaf to-[#06281a]" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-white">
               <div>
@@ -281,7 +280,7 @@ export function ProfileView() {
 
         <Card title="Privacy and consent" icon={Leaf}>
           <ul className="space-y-3 text-[13.5px] text-body">
-            <li className="flex gap-2.5"><BadgeCheck size={16} className="mt-0.5 shrink-0 text-leaf" /> <span>You signed consent for KlimateX to sell your carbon savings.</span></li>
+            <li className="flex gap-2.5"><BadgeCheck size={16} className="mt-0.5 shrink-0 text-leaf" /> <span>You signed consent for KlimateX Waste to sell your carbon savings.</span></li>
             <li className="flex gap-2.5"><BadgeCheck size={16} className="mt-0.5 shrink-0 text-leaf" /> <span>The public registry shows your home only as <span className="whitespace-nowrap font-mono text-[12px]">home-{String(home.siteId).padStart(3, "0")}</span>, never your name.</span></li>
             <li className="flex gap-2.5"><BadgeCheck size={16} className="mt-0.5 shrink-0 text-leaf" /> <span>We read energy data only: no BVN or bank details leave your bank.</span></li>
           </ul>

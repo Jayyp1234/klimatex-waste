@@ -53,7 +53,7 @@ async function send<T>(path: string, method: string, body: unknown, token?: stri
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, "KlimateX can't be reached right now. Try again shortly.");
+    throw new ApiError(0, "KlimateX Waste can't be reached right now. Try again shortly.");
   }
   const json = await response.json().catch(() => null);
   return { status: response.status, data: json?.data as T, message: json?.error?.message ?? "Something went wrong. Try again." };

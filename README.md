@@ -1,6 +1,6 @@
-# KlimateX
+# KlimateX Waste
 
-KlimateX pays a Lagos household for every kilo of sorted waste, grades the household A to G on the climate harm it avoided, and turns the collector's verified record into a credit score a bank can lend against.
+KlimateX Waste pays a Lagos household for every kilo of sorted waste, grades the household A to G on the climate harm it avoided, and turns the collector's verified record into a credit score a bank can lend against.
 
 10Alytics Global Hackathon 2026 · Finance track · SDG 12
 

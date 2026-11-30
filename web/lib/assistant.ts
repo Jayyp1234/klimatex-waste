@@ -24,7 +24,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   my_progress: "Your sign-up",
   solar_packages: "Packages and prices",
   loan_options: "Loan pre-check",
-  how_it_works: "How KlimateX works",
+  how_it_works: "How KlimateX Waste works",
 };
 
 /** Browser speech uses BCP 47 tags. Pidgin has none, so it listens and speaks as Nigerian English. */

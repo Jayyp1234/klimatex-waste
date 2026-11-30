@@ -59,7 +59,7 @@ function Sidebar({ path, onNavigate }: { path: string; onNavigate: () => void })
   return (
     <>
       <Link href="/" className="px-2" onClick={onNavigate}>
-        <Image src="/logo.svg" alt="KlimateX" width={140} height={35} priority className="h-7 w-auto" />
+        <Image src="/logo.svg" alt="KlimateX Waste" width={140} height={35} priority className="h-7 w-auto" />
       </Link>
       <p className="mt-1 px-2 text-xs text-muted">Recycling</p>
       <nav aria-label="Household" className="mt-7 flex-1 space-y-0.5 overflow-y-auto">
@@ -144,7 +144,7 @@ export function RecyclingShell({ children }: { children: ReactNode }) {
                 <Menu size={20} />
               </button>
               <Link href={BASE} aria-label="Home" className="lg:hidden">
-                <Image src="/logo.svg" alt="KlimateX" width={112} height={28} className="h-6 w-auto" />
+                <Image src="/logo.svg" alt="KlimateX Waste" width={112} height={28} className="h-6 w-auto" />
               </Link>
               <div className="ml-auto flex items-center gap-2.5">
                 <Link href={`${BASE}notifications/`} aria-label={`Notifications${held ? `: ${held} being checked` : ""}`} className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white hover:bg-mint">

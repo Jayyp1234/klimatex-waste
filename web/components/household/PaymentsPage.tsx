@@ -43,7 +43,7 @@ export function PaymentsPage() {
           <p className="flex items-center gap-2 text-sm text-body"><LoaderCircle size={16} className="animate-spin" /> Loading</p>
         )}
       </Panel>
-      <p className="text-xs text-muted">We never ask for your PIN, card details or BVN by phone or SMS. Payments only come from KlimateX through Access Bank. In this pilot they run through a bank sandbox.</p>
+      <p className="text-xs text-muted">We never ask for your PIN, card details or BVN by phone or SMS. Payments only come from KlimateX Waste through Access Bank. In this pilot they run through a bank sandbox.</p>
     </>
   );
 }

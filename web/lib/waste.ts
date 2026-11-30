@@ -2,7 +2,7 @@ import { ApiError, api, getSession } from "./api";
 import { API_BASE } from "./links";
 
 /**
- * The recycling side of KlimateX: types and calls for /api/waste.
+ * The recycling side of KlimateX Waste: types and calls for /api/waste.
  * Money is always kobo integers. If the recycling service can't be reached, every call
  * answers with sample data and `live: false`, and the screens say so.
  */
