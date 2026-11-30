@@ -112,3 +112,6 @@ dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .kx-step-in, .kx-spin-slow, .kx-drift-away, .kx-flow, .kx-ring { animation: none; }
 }
+
+/* Landing hero: the certificate sits at a slight angle. */
+.kx-hero-cert { transform: rotate(-2.5deg); }

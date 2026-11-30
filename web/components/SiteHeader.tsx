@@ -8,8 +8,9 @@ import { links } from "@/lib/links";
 const navItem = "text-sm font-medium text-ink transition-colors hover:text-leaf";
 
 const nav = [
-  { label: "How it works", href: "#recycling" },
-  { label: "Lenders", href: "#lenders" },
+  { label: "How it works", href: "#how" },
+  { label: "On the phone", href: "#phone" },
+  { label: "Lenders", href: "#screens" },
   { label: "Producers", href: "#producers" },
   { label: "Insights", href: "/insights/" },
   { label: "Verify a lot", href: "/lots/" },
