@@ -51,6 +51,8 @@ export type Person = {
   access_probability: number;
   quadrant: Quadrant;
   loan_status: string;
+  loan_kobo: number | null;
+  loan_weeks: number | null;
 };
 export type Portfolio = {
   quadrants: Record<Quadrant, number>;
@@ -188,6 +190,8 @@ function toPortfolio(raw: unknown): Portfolio {
     access_probability: num(p.access_probability),
     quadrant: String(p.quadrant ?? "not_green_invisible") as Quadrant,
     loan_status: String(p.loan_status ?? "none"),
+    loan_kobo: num(first(p, "loan_principal_kobo", "principal_kobo", "loan_kobo")) || null,
+    loan_weeks: num(first(p, "loan_term_weeks", "term_weeks")) || null,
   }));
   const q = obj(o.quadrants);
   const count = (key: Quadrant) => (Array.isArray(q[key]) ? (q[key] as unknown[]).length : q[key] !== undefined ? num(q[key]) : people.filter((p) => p.quadrant === key).length);
@@ -291,5 +295,5 @@ export async function approveLoan(person: Person, live: boolean): Promise<void> 
   if (mine) mine.loan_status = "approved";
 }
 
-/** Illustrative only: not a real Access Bank product or price. */
-export const TRICYCLE_LOAN = { amount_kobo: 120000000, months: 18, monthly_kobo: 7400000 };
+/** Illustrative only: not a real Access Bank product or price. Matches the collector's offer screen. */
+export const TRICYCLE_LOAN = { amount_kobo: 85000000, weeks: 52, purpose: "cargo tricycle" };

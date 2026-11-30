@@ -24,7 +24,7 @@ export default async function WorkspacePage({ params }: PageProps<"/app/[workspa
   return (
     <AppShell role={role}>
       {role === "admin" ? (
-        <div className="space-y-6">
+        <div className="space-y-10">
           <WasteImpactStrip />
           <AdminLots />
         </div>

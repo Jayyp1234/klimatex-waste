@@ -21,6 +21,8 @@ export type HouseholdPickup = {
 };
 
 export type HouseholdWaste = {
+  name: string;
+  potential_grade: string;
   grade: string;
   grade_score: number;
   grade_before: string;
@@ -119,6 +121,17 @@ export const GRADE_COLOURS: Record<string, string> = {
   G: "#d3302a",
 };
 
+/** Grade score bands (0-100), the same cut-offs as the grade engine. */
+export const GRADE_BANDS = [
+  { grade: "A", range: "92–100", min: 92 },
+  { grade: "B", range: "81–91", min: 81 },
+  { grade: "C", range: "69–80", min: 69 },
+  { grade: "D", range: "55–68", min: 55 },
+  { grade: "E", range: "39–54", min: 39 },
+  { grade: "F", range: "21–38", min: 21 },
+  { grade: "G", range: "0–20", min: 0 },
+];
+
 /** SHA-256 of a file, as lowercase hex. The server uses it to spot a photo used twice. */
 export async function sha256Hex(file: Blob): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
@@ -152,6 +165,8 @@ function readPrices(v: unknown): Price[] {
 function readHousehold(v: unknown): HouseholdWaste {
   const r = obj(v);
   return {
+    name: str(r.name),
+    potential_grade: str(r.potential_grade, "A"),
     grade: str(r.grade, "G"),
     grade_score: num(r.grade_score),
     grade_before: str(r.grade_before, str(r.grade, "G")),
@@ -401,6 +416,8 @@ const MOCK_PRICES: Price[] = [
 ];
 
 const MOCK_HOUSEHOLD: HouseholdWaste = {
+  name: "Adaeze",
+  potential_grade: "A",
   grade: "E",
   grade_score: 32.3,
   grade_before: "G",

@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import { api, getSession, signOut, type User } from "@/lib/api";
 import { homeFor } from "@/lib/workspaces";
 import { RecoveryLots } from "@/components/waste/producer/RecoveryLots";
-import { BottomNav, Sidebar, Topbar, type View } from "./Navigation";
-
-const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join("");
+import { Topbar, type View } from "./Navigation";
 
 const HEADINGS: Record<View, { title: string; text: string }> = {
   lots: { title: "Recovery lots", text: "Buy weighed, traceable recycled material, one lot at a time." },
@@ -41,17 +39,15 @@ export function MarketplaceApp() {
   };
 
   return (
-    <div className="flex min-h-screen bg-white text-ink">
-      <Sidebar view={view} onNavigate={setView} />
-      <div className="min-w-0 flex-1 pb-24 lg:pb-10">
-        <Topbar name={user.name} initials={initialsOf(user.name)} onSignOut={leave} />
-        <main className="mx-auto max-w-[1180px] px-4 pt-6 sm:px-6">
-          <h1 className="text-[28px] font-semibold tracking-[-0.02em]">{HEADINGS[view].title}</h1>
-          <p className="mt-0.5 text-[15px] text-body">{HEADINGS[view].text}</p>
+    <div className="min-h-screen bg-white text-ink">
+      <Topbar name={user.name} view={view} onNavigate={setView} onSignOut={leave} />
+      <div className="pb-16">
+        <main className="mx-auto max-w-[1200px] px-4 pt-7 sm:px-6">
+          <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">{HEADINGS[view].title}</h1>
+          <p className="mt-1 text-[14px] text-body">{HEADINGS[view].text}</p>
           <RecoveryLots key={view} buyerName={user.name} scope={view === "mine" ? "mine" : "all"} />
         </main>
       </div>
-      <BottomNav view={view} onNavigate={setView} />
     </div>
   );
 }

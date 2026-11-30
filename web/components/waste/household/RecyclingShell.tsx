@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { Bell, CircleHelp, Headphones, Home, LogOut, Menu, Recycle, User, Wallet } from "lucide-react";
+import { Bell, FileBadge, CircleHelp, Headphones, Home, LogOut, Menu, Recycle, User, Wallet } from "lucide-react";
 import { api, getSession, signOut, type User as SessionUser } from "@/lib/api";
 import { initialsOf } from "@/lib/marketplace";
 import { formatPhone } from "@/lib/payout";
@@ -36,6 +36,7 @@ const NAV: { label: string; icon: Icon; href: string }[] = [
   { label: "Home", icon: Home, href: BASE },
   { label: "Pickups", icon: Recycle, href: `${BASE}pickups/` },
   { label: "Earnings", icon: Wallet, href: `${BASE}earnings/` },
+  { label: "Certificate", icon: FileBadge, href: `${BASE}certificate/` },
   { label: "Notifications", icon: Bell, href: `${BASE}notifications/` },
   { label: "Payment details", icon: Wallet, href: `${BASE}settings/payments/` },
   { label: "Profile", icon: User, href: `${BASE}settings/` },
@@ -139,7 +140,7 @@ export function RecyclingShell({ children }: { children: ReactNode }) {
 
         <div className="min-w-0">
           <header className="sticky top-0 z-30 border-b border-line bg-[#f6f8f5]/95 backdrop-blur">
-            <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-4 sm:px-6">
+            <div className="mx-auto flex h-16 max-w-[1100px] items-center gap-3 px-4 sm:px-6">
               <button type="button" onClick={() => setDrawer(true)} aria-label="Open menu" className="rounded-lg p-2 text-ink hover:bg-mint lg:hidden">
                 <Menu size={20} />
               </button>
@@ -161,7 +162,7 @@ export function RecyclingShell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
-          <main className="mx-auto max-w-[1240px] space-y-5 px-4 pb-16 pt-6 sm:px-6">{children}</main>
+          <main className="mx-auto max-w-[1100px] space-y-5 px-4 pb-16 pt-6 sm:px-6">{children}</main>
         </div>
       </div>
     </FamilyContext.Provider>

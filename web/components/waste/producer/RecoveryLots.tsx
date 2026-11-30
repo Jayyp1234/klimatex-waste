@@ -2,30 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import QRCode from "qrcode";
-import { BadgeCheck, ExternalLink, Leaf, LoaderCircle, Lock, Package, Printer, Scale, X } from "lucide-react";
+import { LoaderCircle, X } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { Co2Text } from "@/components/Co2Text";
+import { LotStatus, lotTh } from "@/components/workspace/AdminLots";
 import { buyLot, co2e, fetchLot, fetchLots, isSold, kilos, lotName, monthLabel, naira, verifyPath, type Lot, type LotDetail } from "@/lib/waste-market";
 
-const primary = "inline-flex items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest-hover disabled:opacity-70";
-const secondary = "inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-mint";
+const primary = "inline-flex items-center justify-center gap-2 rounded-md bg-forest px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest-hover disabled:opacity-70";
+const secondary = "inline-flex items-center justify-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-mint";
 const describe = (e: unknown) => (e instanceof ApiError ? e.message : "Something went wrong. Try again.");
-
-export function SyntheticNote({ live, className = "" }: { live: boolean; className?: string }) {
-  return (
-    <p className={`rounded-lg bg-[#faeeda] px-3.5 py-2 text-[12.5px] text-[#633806] ${className}`}>
-      <strong>Synthetic pilot data.</strong> Prices are illustrative.{!live && " The API can't be reached, so sample lots are shown and nothing is saved."}
-    </p>
-  );
-}
-
-function Status({ lot }: { lot: Lot }) {
-  return isSold(lot) ? (
-    <span className="inline-flex items-center gap-1 rounded-md bg-[#eef0ec] px-2 py-0.5 text-xs font-medium text-body"><Lock size={11} /> Sold · locked</span>
-  ) : (
-    <span className="inline-flex items-center gap-1 rounded-md bg-[#e4f3d5] px-2 py-0.5 text-xs font-medium text-[#27500a]">Open</span>
-  );
-}
 
 function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -33,10 +18,13 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
     ref.current?.showModal();
   }, []);
   return (
-    <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()} className="m-auto w-[calc(100%-32px)] max-w-[640px] rounded-2xl bg-white p-0 text-ink shadow-2xl">
-      <div className="p-6">
+    <dialog ref={ref} aria-label={title} onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()} className="m-auto w-[calc(100%-24px)] max-w-[720px] rounded-xl bg-white p-0 text-ink shadow-2xl">
+      <div className="p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+          <div>
+            <p className="text-[11.5px] font-medium uppercase tracking-[0.06em] text-muted">Recovery lot · chain of custody</p>
+            <h2 className="mt-1 text-[20px] font-semibold tracking-tight">{title}</h2>
+          </div>
           <button type="button" aria-label="Close" onClick={() => ref.current?.close()} className="-mr-1.5 -mt-1 rounded-md p-1.5 text-muted hover:bg-mint hover:text-ink print:hidden"><X size={20} /></button>
         </div>
         {children}
@@ -55,22 +43,17 @@ export function LotCertificate({ lot, buyerName }: { lot: Lot; buyerName: string
     QRCode.toString(full, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0b3f2a", light: "#ffffff" } }).then(setQr).catch(() => setQr(""));
   }, [lot.serial]);
   return (
-    <div className="mt-4 rounded-xl border border-forest/25 bg-[#f6f9f5] p-5">
-      <div className="flex items-start justify-between gap-5">
-        <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-leaf"><BadgeCheck size={15} /> Traceability certificate</p>
-          <p className="mt-2 text-[17px] font-semibold leading-snug">{kilos(lot.kg)} of {lotName(lot)} recovered</p>
-          <p className="mt-1 text-sm text-body">Bought by <strong className="text-ink">{lot.buyer ?? buyerName}</strong>. Collected in {monthLabel(lot.month)} across {lot.pickups_count} weighed pickups.</p>
-          <p className="mt-1 text-sm text-body"><Co2Text text={lot.co2e_avoided_kg > 0 ? `${co2e(lot.co2e_avoided_kg)} avoided (estimate, IPCC factors). Not a carbon or plastic credit.` : "No CO₂e estimate is claimed for this material. Not a carbon or plastic credit."} /></p>
-          <p className="mt-3 break-all font-mono text-[12px] text-ink">{lot.serial}</p>
+    <div className="flex items-start justify-between gap-5 border-b border-line py-4">
+      <div className="min-w-0">
+        <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-leaf">Traceability certificate</p>
+        <p className="mt-1.5 text-[15px]">Bought by <strong>{lot.buyer ?? buyerName}</strong>{lot.bought_at ? ` on ${lot.bought_at.slice(0, 10)}` : ""}. Locked: these pickups can&apos;t be sold again.</p>
+        <p className="mt-1 text-[13px] text-body"><Co2Text text={lot.co2e_avoided_kg > 0 ? `${co2e(lot.co2e_avoided_kg)} avoided (estimate, IPCC factors). Not a carbon or plastic credit.` : "No CO₂e estimate is claimed for this material. Not a carbon or plastic credit."} /></p>
+        <div className="mt-3 flex flex-wrap gap-2 print:hidden">
+          <a href={url} target="_blank" rel="noreferrer" className={primary}>Open the public verify page</a>
+          <button type="button" onClick={() => window.print()} className={secondary}>Print</button>
         </div>
-        {qr && <div aria-label="QR code for the public verify page" className="h-[104px] w-[104px] shrink-0 rounded-lg bg-white p-2 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />}
       </div>
-      <div className="mt-4 flex flex-wrap gap-2.5 print:hidden">
-        <a href={url} target="_blank" rel="noreferrer" className={primary}><ExternalLink size={15} /> Open the public verify page</a>
-        <button type="button" onClick={() => window.print()} className={secondary}><Printer size={15} /> Print</button>
-      </div>
-      <p className="mt-3 text-[12px] text-muted">Synthetic pilot record. The lot is locked: its pickups can&apos;t be sold again.</p>
+      {qr && <div aria-label="QR code for the public verify page" className="h-[96px] w-[96px] shrink-0 [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />}
     </div>
   );
 }
@@ -109,47 +92,50 @@ function LotDialog({ lot, live, buyerName, onClose, onBought }: { lot: Lot; live
     setBusy(false);
   };
 
-  return (
-    <Modal title={`${lotName(lot)} · ${monthLabel(lot.month)}`} onClose={onClose}>
-      <p className="mt-1 break-all font-mono text-[12px] text-muted">{lot.serial}</p>
+  const th = "px-3 py-2 text-[11.5px] font-medium uppercase tracking-[0.04em] text-muted";
 
-      <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[["Weight", kilos(current.kg)], ["Price", naira(current.price_kobo)], ["Pickups", String(current.pickups_count)], ["CO₂e avoided", co2e(current.co2e_avoided_kg)]].map(([k, v]) => (
-          <div key={k} className="rounded-lg bg-mint px-3 py-2.5">
-            <dt className="text-[12px] text-body"><Co2Text text={k} /></dt>
-            <dd className="mt-0.5 text-[15px] font-semibold"><Co2Text text={v} /></dd>
+  return (
+    <Modal title={`${lotName(lot)}, ${monthLabel(lot.month)}`} onClose={onClose}>
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
+        <span className="break-all font-mono text-ink">{lot.serial}</span>
+        <a href={verifyPath(lot.serial)} target="_blank" rel="noreferrer" className="text-leaf hover:underline print:hidden">Public record and ledger proof</a>
+      </p>
+
+      <dl className="mt-4 grid grid-cols-2 gap-y-4 border-y border-line py-4 sm:grid-cols-4 sm:divide-x sm:divide-line">
+        {[["Weight", kilos(current.kg)], ["Price", naira(current.price_kobo)], ["Pickups", String(current.pickups_count)], ["CO₂e avoided", current.co2e_avoided_kg > 0 ? co2e(current.co2e_avoided_kg) : "Not claimed"]].map(([k, v]) => (
+          <div key={k} className="sm:px-4 sm:first:pl-0">
+            <dt className="text-[12.5px] font-medium text-muted"><Co2Text text={k} /></dt>
+            <dd className="mt-0.5 text-[17px] font-semibold tabular-nums"><Co2Text text={v} /></dd>
           </div>
         ))}
       </dl>
 
       {sold && <LotCertificate lot={current} buyerName={buyerName} />}
 
-      <h3 className="mt-5 text-sm font-semibold">Collectors behind this lot</h3>
       {!detail ? (
-        <p className="mt-2 flex items-center gap-2 text-sm text-muted"><LoaderCircle size={15} className="animate-spin" /> Loading pickups…</p>
+        <p className="mt-5 flex items-center gap-2 text-sm text-muted"><LoaderCircle size={15} className="animate-spin" /> Loading pickups…</p>
       ) : (
         <>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {detail.collectors.length === 0 && <li className="text-sm text-body">Not recorded.</li>}
-            {detail.collectors.map((c) => (
-              <li key={c.name} className="rounded-lg border border-line px-3 py-1.5 text-[13px]"><strong>{c.name}</strong> <span className="text-body">· {kilos(c.kg)}{c.pickups ? ` · ${c.pickups} pickups` : ""}</span></li>
-            ))}
-          </ul>
-          <h3 className="mt-5 text-sm font-semibold">Pickups</h3>
-          <div className="mt-2 max-h-[220px] overflow-auto rounded-lg border border-line print:max-h-none">
-            <table className="w-full text-left text-[13px]">
-              <thead className="sticky top-0 bg-[#fafbf9] text-[12px] text-muted"><tr><th className="px-3 py-2 font-semibold">Pickup</th><th className="px-3 py-2 font-semibold">Date</th><th className="px-3 py-2 font-semibold">Collector</th><th className="px-3 py-2 font-semibold">Household</th><th className="px-3 py-2 text-right font-semibold">Weighed</th></tr></thead>
+          <h3 className="mt-5 text-[14px] font-semibold">Collectors <span className="font-normal text-muted">· {detail.collectors.length}</span></h3>
+          <p className="mt-1 text-[13px] text-body">{detail.collectors.length === 0 ? "Not recorded." : detail.collectors.map((c) => `${c.name} ${kilos(c.kg)}`).join(" · ")}</p>
+
+          <h3 className="mt-5 text-[14px] font-semibold">Pickups <span className="font-normal text-muted">· {detail.items.length}</span></h3>
+          <p className="mt-1 text-[12.5px] text-muted">Each row was weighed on a scale and photographed. The photo hash ties the row to its image.</p>
+          <div className="mt-2 max-h-[230px] overflow-auto border-y border-line print:max-h-none">
+            <table className="w-full min-w-[560px] text-left text-[13px]">
+              <thead className="sticky top-0 bg-white shadow-[0_1px_0_#e1e7e0]"><tr><th className={`${th} pl-0`}>Pickup</th><th className={th}>Date</th><th className={th}>Collector</th><th className={th}>Household</th><th className={`${th} text-right`}>Weighed</th><th className={`${th} pr-0`}>Photo hash</th></tr></thead>
               <tbody>
                 {detail.items.map((i) => (
                   <tr key={i.id} className="border-t border-line">
-                    <td className="px-3 py-2 font-mono text-[12px]">{i.id}</td>
-                    <td className="px-3 py-2 text-body">{i.date ? i.date.slice(0, 10) : "–"}</td>
-                    <td className="px-3 py-2">{i.collector ?? "–"}</td>
-                    <td className="px-3 py-2 text-body">{i.area ?? "–"}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{kilos(i.kg)}</td>
+                    <td className="py-1.5 pl-0 pr-3 font-mono text-[12px]">{i.id}</td>
+                    <td className="px-3 py-1.5 tabular-nums text-body">{i.date ? i.date.slice(0, 10) : "–"}</td>
+                    <td className="px-3 py-1.5">{i.collector ?? "–"}</td>
+                    <td className="px-3 py-1.5 text-body">{i.area ?? "–"}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{kilos(i.kg)}</td>
+                    <td className="py-1.5 pl-3 pr-0 font-mono text-[12px] text-body">{i.hash ? `${i.hash.slice(0, 10)}…` : "–"}</td>
                   </tr>
                 ))}
-                {detail.items.length === 0 && <tr><td colSpan={5} className="px-3 py-5 text-center text-body">No pickups listed.</td></tr>}
+                {detail.items.length === 0 && <tr><td colSpan={6} className="py-5 text-center text-body">No pickups listed.</td></tr>}
               </tbody>
             </table>
           </div>
@@ -161,15 +147,15 @@ function LotDialog({ lot, live, buyerName, onClose, onBought }: { lot: Lot; live
       {!sold && (
         <div className="mt-5 print:hidden">
           {confirming ? (
-            <div className="rounded-xl bg-mint p-4">
+            <div>
               <p className="text-sm">Buy this lot for <strong>{naira(lot.price_kobo)}</strong>? It is locked to you and its pickups can&apos;t be sold again. No real money moves in this pilot.</p>
-              <div className="mt-3 flex gap-2.5">
+              <div className="mt-3 flex gap-2">
                 <button type="button" onClick={buy} disabled={busy} className={primary}>{busy && <LoaderCircle size={15} className="animate-spin" />} Confirm purchase</button>
                 <button type="button" onClick={() => setConfirming(false)} disabled={busy} className={secondary}>Cancel</button>
               </div>
             </div>
           ) : (
-            <button type="button" onClick={() => setConfirming(true)} className={primary}><Lock size={15} /> Buy and lock this lot</button>
+            <button type="button" onClick={() => setConfirming(true)} className={primary}>Buy and lock this lot</button>
           )}
         </div>
       )}
@@ -201,69 +187,63 @@ export function RecoveryLots({ buyerName, scope = "all" }: { buyerName: string; 
     };
   }, [version]);
 
-  const materials = useMemo(() => [...new Set((lots ?? []).map((l) => l.material))].sort(), [lots]);
   const mine = (l: Lot) => isSold(l) && l.buyer === buyerName;
-  const shown = (lots ?? []).filter((l) => (scope === "mine" ? mine(l) : true) && (material === "all" || l.material === material));
-  const open = (lots ?? []).filter((l) => !isSold(l));
-  const sold = (lots ?? []).filter(isSold);
+  const inScope = useMemo(() => (lots ?? []).filter((l) => (scope === "mine" ? mine(l) : true)), [lots, scope, buyerName]); // eslint-disable-line react-hooks/exhaustive-deps
+  const materials = useMemo(() => [...new Set(inScope.map((l) => l.material))].sort(), [inScope]);
+  const shown = inScope.filter((l) => material === "all" || l.material === material);
+  const open = inScope.filter((l) => !isSold(l));
   const opened = lots?.find((l) => l.id === openId) ?? null;
-  const pill = (active: boolean) => `shrink-0 rounded-lg px-3.5 py-2 text-[13px] font-medium ${active ? "bg-forest text-white" : "border border-line text-ink hover:bg-mint"}`;
+  const tab = (active: boolean) => `shrink-0 border-b-2 pb-2 text-[13.5px] font-medium ${active ? "border-forest text-forest" : "border-transparent text-body hover:text-ink"}`;
 
-  if (error) return <p role="alert" className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>;
+  if (error) return <p role="alert" className="mt-5 text-sm text-red-700">{error}</p>;
   if (!lots) return <p className="mt-8 flex items-center gap-2 text-sm text-muted"><LoaderCircle size={16} className="animate-spin" /> Loading recovery lots…</p>;
 
+  const kg = (list: Lot[]) => kilos(list.reduce((s, l) => s + l.kg, 0));
+
   return (
-    <div className="mt-5">
-      <p className="rounded-xl border border-line bg-[#fbfcfa] px-4 py-3 text-[14px] text-body">
-        <strong className="text-ink">Why producers buy.</strong> NESREA&apos;s Extended Producer Responsibility rules ask producers to show they recovered their packaging. Each lot is weighed, photographed material you can trace back to the pickup.
+    <div className="mt-2">
+      <p className="max-w-[760px] text-[13.5px] text-body">NESREA&apos;s producer responsibility rules ask producers to show they recovered their packaging. Each lot is weighed, photographed material traced to the pickup.</p>
+      <p className="mt-1 text-[12.5px] text-muted">Synthetic pilot data. Prices are illustrative.{!live && " The API can't be reached, so sample lots are shown and nothing is saved."}</p>
+
+      <p className="mt-5 text-[14px] tabular-nums">
+        {scope === "mine" ? (
+          <><strong>{inScope.length}</strong> lots bought · <strong>{kg(inScope)}</strong> recovered · <Co2Text text={`${co2e(inScope.reduce((s, l) => s + l.co2e_avoided_kg, 0))} avoided (estimate)`} /></>
+        ) : (
+          <><strong>{open.length}</strong> open lots, <strong>{kg(open)}</strong> · {inScope.length - open.length} sold · <Co2Text text={`${co2e(inScope.reduce((s, l) => s + l.co2e_avoided_kg, 0))} avoided across all lots (estimate, not credits)`} /></>
+        )}
       </p>
-      <SyntheticNote live={live} className="mt-3" />
 
-      <section aria-label="Lots summary" className="mt-4 grid gap-4 sm:grid-cols-3">
-        {[
-          { icon: Package, label: "Open lots", value: `${open.length}`, note: kilos(open.reduce((s, l) => s + l.kg, 0)) },
-          { icon: Scale, label: "Bought and locked", value: `${sold.length}`, note: kilos(sold.reduce((s, l) => s + l.kg, 0)) },
-          { icon: Leaf, label: "CO₂e avoided, all lots", value: co2e(lots.reduce((s, l) => s + l.co2e_avoided_kg, 0)), note: "Estimate, not credits" },
-        ].map(({ icon: Icon, label, value, note }) => (
-          <div key={label} className="flex items-center gap-3.5 rounded-xl border border-line bg-white p-4">
-            <Icon size={26} className="shrink-0 text-forest" aria-hidden />
-            <div className="min-w-0">
-              <p className="text-[13px] text-body"><Co2Text text={label} /></p>
-              <p className="mt-0.5 text-[20px] font-semibold tracking-tight"><Co2Text text={value} /> <span className="text-[13px] font-normal text-body">{note}</span></p>
-            </div>
-          </div>
-        ))}
-      </section>
-
-      <div className="mt-5 flex gap-2 overflow-x-auto [scrollbar-width:none]">
-        <button type="button" onClick={() => setMaterial("all")} className={pill(material === "all")}>All materials</button>
+      <div className="mt-5 flex gap-5 overflow-x-auto border-b border-line [scrollbar-width:none]">
+        <button type="button" onClick={() => setMaterial("all")} className={tab(material === "all")}>All materials</button>
         {materials.map((m) => (
-          <button key={m} type="button" onClick={() => setMaterial(m)} className={pill(material === m)}>{lotName(lots.find((l) => l.material === m) ?? { material: m, label: null })}</button>
+          <button key={m} type="button" onClick={() => setMaterial(m)} className={tab(material === m)}>{lotName(inScope.find((l) => l.material === m) ?? { material: m, label: null })}</button>
         ))}
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-white">
-        <table className="w-full min-w-[720px] text-left text-[14px]">
-          <thead className="bg-[#fafbf9] text-[12px] text-muted">
-            <tr>
-              <th className="px-5 py-3 font-semibold">Lot</th><th className="px-4 py-3 font-semibold">Month</th><th className="px-4 py-3 text-right font-semibold">Weight</th><th className="px-4 py-3 text-right font-semibold">Pickups</th><th className="px-4 py-3 text-right font-semibold">Price</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-5 py-3" />
-            </tr>
+      <div className="overflow-x-auto border-b border-line">
+        <table className="w-full min-w-[760px] text-left text-[13.5px]">
+          <thead>
+            <tr><th className={`${lotTh} pl-0`}>Material</th><th className={lotTh}>Serial</th><th className={lotTh}>Month</th><th className={`${lotTh} text-right`}>Weight</th><th className={`${lotTh} text-right`}>Pickups</th><th className={`${lotTh} text-right`}>Price</th><th className={lotTh}>Status</th><th className={`${lotTh} pr-0`} /></tr>
           </thead>
           <tbody>
-            {shown.map((lot) => (
-              <tr key={lot.id} className="border-t border-line">
-                <td className="px-5 py-3.5"><span className="block font-medium">{lotName(lot)}</span><span className="block font-mono text-[11.5px] text-muted">{lot.serial}</span></td>
-                <td className="px-4 py-3.5 text-body">{monthLabel(lot.month)}</td>
-                <td className="px-4 py-3.5 text-right tabular-nums">{kilos(lot.kg)}</td>
-                <td className="px-4 py-3.5 text-right tabular-nums">{lot.pickups_count}</td>
-                <td className="px-4 py-3.5 text-right font-semibold tabular-nums">{naira(lot.price_kobo)}</td>
-                <td className="px-4 py-3.5"><Status lot={lot} /></td>
-                <td className="px-5 py-3.5 text-right">
-                  <button type="button" onClick={() => setOpenId(lot.id)} className="rounded-lg border border-line px-3 py-1.5 text-[13px] font-medium text-forest hover:bg-mint">{isSold(lot) ? "Certificate" : "View and buy"}</button>
-                </td>
-              </tr>
-            ))}
-            {shown.length === 0 && <tr><td colSpan={7} className="px-5 py-12 text-center text-sm text-body">{scope === "mine" ? "You haven't bought a lot yet. Open Lots to buy one." : "No lots yet. Lots are built each month from verified pickups."}</td></tr>}
+            {shown.map((lot) => {
+              const receded = scope === "all" && isSold(lot);
+              return (
+                <tr key={lot.id} className={`border-t border-line ${receded ? "text-muted" : ""}`}>
+                  <td className="py-2.5 pl-0 pr-3 font-medium">{lotName(lot)}</td>
+                  <td className="px-3 py-2.5 font-mono text-[12.5px]">{lot.serial}</td>
+                  <td className="px-3 py-2.5">{monthLabel(lot.month)}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{kilos(lot.kg)}</td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{lot.pickups_count}</td>
+                  <td className="px-3 py-2.5 text-right font-medium tabular-nums">{naira(lot.price_kobo)}</td>
+                  <td className="px-3 py-2.5"><LotStatus lot={lot} /></td>
+                  <td className="py-1.5 pl-3 pr-0 text-right">
+                    <button type="button" onClick={() => setOpenId(lot.id)} className={`h-8 whitespace-nowrap rounded-md px-3 text-[12.5px] font-medium ${isSold(lot) ? "text-leaf hover:underline" : "bg-forest text-white hover:bg-forest-hover"}`}>{isSold(lot) ? "View record" : "View and buy"}</button>
+                  </td>
+                </tr>
+              );
+            })}
+            {shown.length === 0 && <tr><td colSpan={8} className="py-12 text-center text-sm text-body">{scope === "mine" ? "You haven't bought a lot yet. Open Lots to buy one." : "No lots yet. Lots are built each month from verified pickups."}</td></tr>}
           </tbody>
         </table>
       </div>

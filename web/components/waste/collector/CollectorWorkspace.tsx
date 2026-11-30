@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CalendarDays, CheckCircle2, ClipboardList, Gauge, Landmark, LoaderCircle, MapPin, Plus, Scale } from "lucide-react";
-import { DataNote } from "@/components/waste/household/parts";
+import { CalendarDays, CheckCircle2, Landmark, LoaderCircle, MapPin, Plus, Scale } from "lucide-react";
+import { QuietNote } from "@/components/waste/household/parts";
 import { PayoutPill } from "@/components/waste/household/RecyclingPage";
 import {
   acceptLoan,
@@ -25,13 +25,21 @@ import { NewPickup } from "./NewPickup";
 type Tab = "requests" | "pickup" | "score";
 type State = { me: CollectorWaste; requests: PickupRequest[]; prices: Price[]; live: boolean };
 
-const TABS: { id: Tab; label: string; icon: typeof Plus }[] = [
-  { id: "requests", label: "Requests", icon: ClipboardList },
-  { id: "pickup", label: "New pickup", icon: Plus },
-  { id: "score", label: "Score and loan", icon: Gauge },
+const BANDS = [
+  { name: "New", from: 0, to: 40, colour: "#cfd8cd" },
+  { name: "Building", from: 40, to: 60, colour: "#c9d98a" },
+  { name: "Good", from: 60, to: 75, colour: "#6fb23a" },
+  { name: "Strong", from: 75, to: 100, colour: "#14683f" },
 ];
+const ADVICE: Record<string, string> = {
+  volume: "More verified kilos each week lift it fastest.",
+  consistency: "Collect every week, even small rounds.",
+  payment_reliability: "Pickups that pay out without a dispute raise it.",
+  sorting_quality: "Bags with less mixed-in waste raise it.",
+  climate_impact: "Food waste and plastic kept from the dump count most here.",
+};
 
-const card = "rounded-2xl border border-line bg-white p-4 sm:p-5";
+const card = "rounded-2xl bg-white p-5 sm:p-6";
 
 /** The collector's phone screen: accept requests, record a weighed pickup, watch the score and loan. */
 export function CollectorWorkspace() {
@@ -77,10 +85,14 @@ export function CollectorWorkspace() {
   }
 
   const { me, requests, prices, live } = state;
+  const go = (hash: string) => {
+    if (window.location.hash.slice(1) !== hash) window.location.hash = hash;
+  };
   const start = (r: PickupRequest | null) => {
     setRequest(r);
     setFormKey((k) => k + 1);
     setTab("pickup");
+    go("new-pickup");
   };
 
   return (
@@ -90,22 +102,13 @@ export function CollectorWorkspace() {
           <p className="truncate text-[15px] font-semibold">{me.name}</p>
           <p className="text-xs text-white/70">{formatKg(me.verified_kg)} verified · {me.weeks_active} week{me.weeks_active === 1 ? "" : "s"} active</p>
         </div>
-        <button type="button" onClick={() => setTab("score")} className="shrink-0 rounded-xl bg-white/10 px-3 py-1.5 text-right hover:bg-white/15">
+        <button type="button" onClick={() => { setTab("score"); go("score-and-loan"); }} className="shrink-0 rounded-xl bg-white/10 px-3 py-1.5 text-right hover:bg-white/15">
           <span className="block text-[11px] text-white/70">Green Credit Score</span>
           <span className="text-[20px] font-semibold leading-tight">{Math.round(me.score)}{me.band && <span className="ml-1.5 text-xs font-medium text-lime">{me.band}</span>}</span>
         </button>
       </div>
 
-      <div role="tablist" aria-label="Collector" className="sticky top-0 z-10 grid grid-cols-3 gap-1 rounded-2xl border border-line bg-white p-1">
-        {TABS.map(({ id, label, icon: TabIcon }) => (
-          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => (id === "pickup" && tab !== "pickup" ? start(null) : setTab(id))}
-            className={`flex h-11 items-center justify-center gap-1.5 rounded-xl text-[13.5px] font-medium transition ${tab === id ? "bg-forest text-white" : "text-ink hover:bg-mint"}`}>
-            <TabIcon size={16} /> {label}
-          </button>
-        ))}
-      </div>
-
-      <DataNote live={live} />
+      <QuietNote live={live} />
 
       {tab === "requests" && <Requests requests={requests} prices={prices} onChanged={load} onStart={start} />}
       {tab === "pickup" && <NewPickup key={formKey} prices={prices} request={request} onDone={() => { setRequest(null); void load(); }} />}
@@ -204,28 +207,37 @@ function Score({ me, onChanged, live }: { me: CollectorWaste; onChanged: () => P
       <section className={card}>
         <p className="text-[13px] font-medium text-body">Green Credit Score</p>
         <p className="mt-1 flex items-baseline gap-2.5">
-          <span className="text-[44px] font-semibold leading-none tracking-tight">{Math.round(me.score)}</span>
-          <span className="text-sm text-body">out of 100</span>
-          {me.band && <span className="rounded-md bg-[#e4f3d5] px-2 py-0.5 text-xs font-semibold text-[#27500a]">{me.band}</span>}
+          <span className="text-[56px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{me.score.toFixed(1)}</span>
+          <span className="text-sm text-body">out of 100{me.band ? ` · ${me.band}` : ""}</span>
         </p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-mint-strong"><div className="h-full rounded-full bg-leaf" style={{ width: `${Math.max(0, Math.min(100, me.score))}%` }} /></div>
-        <p className="mt-3 text-[13px] text-body">Built from your verified pickups. Every weighed, checked bag adds to it. A lender can read it as your work record.</p>
-        {me.parts.length > 0 && (
-          <ul className="mt-4 space-y-3 border-t border-line pt-4">
-            {me.parts.map((p) => {
-              const share = p.max > 0 ? p.value / p.max : 0;
-              return (
-                <li key={p.name}>
-                  <div className="flex items-center justify-between text-[13.5px]">
-                    <span>{flagLabel(p.name)}</span>
-                    <span className="font-semibold">{Math.round(p.value)}<span className="font-normal text-muted"> / {p.max}</span></span>
-                  </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-mint-strong"><div className="h-full rounded-full bg-lime" style={{ width: `${Math.max(0, Math.min(1, share)) * 100}%` }} /></div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        <div className="relative mt-6">
+          <div className="flex h-3 overflow-hidden rounded-full">
+            {BANDS.map((b) => <span key={b.name} style={{ width: `${b.to - b.from}%`, background: b.colour }} />)}
+          </div>
+          <span className="absolute -top-2 h-7 w-[3px] -translate-x-1/2 rounded bg-ink" style={{ left: `${Math.max(0, Math.min(100, me.score))}%` }} aria-hidden />
+          <div className="mt-1.5 flex text-[11.5px] text-muted">
+            {BANDS.map((b) => <span key={b.name} style={{ width: `${b.to - b.from}%` }} className={b.name === me.band ? "font-semibold text-ink" : ""}>{b.name}<span className="hidden sm:inline"> {b.from}+</span></span>)}
+          </div>
+        </div>
+        <p className="mt-4 text-[13.5px] text-body">Built only from verified pickups: weighed, photographed and checked. A lender can read it as your work record.</p>
+
+        {me.parts.length > 0 && (() => {
+          const weakest = [...me.parts].filter((p) => p.name !== "repayment").sort((a, b) => a.value / a.max - b.value / b.max)[0];
+          return (
+            <div className="mt-5 border-t border-line pt-4">
+              <ul className="space-y-2.5">
+                {me.parts.map((p) => (
+                  <li key={p.name} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_2.25rem] items-center gap-3 text-[13.5px]">
+                    <span className={p === weakest ? "font-semibold" : ""}>{flagLabel(p.name)}</span>
+                    <span className="h-2 overflow-hidden rounded-full bg-mint-strong"><span className={`block h-full rounded-full ${p === weakest ? "bg-[#c98a00]" : "bg-leaf"}`} style={{ width: `${Math.max(0, Math.min(1, p.max > 0 ? p.value / p.max : 0)) * 100}%` }} /></span>
+                    <span className="text-right font-semibold tabular-nums">{Math.round(p.value)}</span>
+                  </li>
+                ))}
+              </ul>
+              {weakest && <p className="mt-4 text-[13.5px]"><strong>{flagLabel(weakest.name)} is holding you back</strong> at {Math.round(weakest.value)} out of {weakest.max}. {ADVICE[weakest.name] ?? "Raise it and the score follows."}</p>}
+            </div>
+          );
+        })()}
       </section>
 
       {offer && !loan && (
@@ -235,8 +247,8 @@ function Score({ me, onChanged, live }: { me: CollectorWaste; onChanged: () => P
             {offer.illustrative && <span className="rounded-md bg-[#faeeda] px-2 py-0.5 text-xs font-medium text-[#633806]">Illustrative</span>}
           </div>
           <p className="mt-2 text-[30px] font-semibold leading-tight tracking-tight">{formatKobo(offer.amount_kobo)}</p>
-          <p className="mt-1 text-sm text-body">{offer.purpose ? `For: ${offer.purpose.toLowerCase()}. ` : ""}Repaid over {offer.term_weeks} weeks from your recycling income.</p>
-          <p className="mt-2 text-xs text-muted">Amount and terms are illustrative. This is a demonstration, not a real credit offer.</p>
+          <p className="mt-1 text-sm text-body">{offer.purpose ? `For: ${offer.purpose.toLowerCase()}. ` : ""}Repaid over {offer.term_weeks} weeks from your collection income.</p>
+          <p className="mt-2 text-xs text-muted">Illustrative amount and terms. A demonstration, not a real credit offer.</p>
           {error && <p role="alert" className="mt-3 text-sm text-red-800">{error}</p>}
           <button type="button" disabled={busy} onClick={() => void take()} className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-[15px] font-semibold text-white hover:bg-forest-hover disabled:opacity-60">
             {busy ? <LoaderCircle size={18} className="animate-spin" /> : <CheckCircle2 size={18} />} Accept offer

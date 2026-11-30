@@ -2,14 +2,17 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { LogOut, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { LogOut } from "lucide-react";
 import { api, getSession, signOut, type User } from "@/lib/api";
 import { homeFor, workspaces, type ProductRole } from "@/lib/workspaces";
 
-/** The layout every signed-in workspace shares. It confirms the session with the server before showing anything. */
+const slug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+/** The layout every signed-in workspace shares: a slim top bar with the workspace's sections as tabs. */
 export function AppShell({ role, children }: { role: ProductRole; children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const workspace = workspaces[role];
 
   useEffect(() => {
@@ -29,6 +32,14 @@ export function AppShell({ role, children }: { role: ProductRole; children: Reac
       .catch(() => window.location.replace("/app/"));
   }, [role]);
 
+  // Tabs are plain #links, so a workspace can follow the hash itself (the collector's views do).
+  useEffect(() => {
+    const follow = () => setHash(window.location.hash.slice(1));
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+
   if (!user) {
     return <div className="flex min-h-screen items-center justify-center text-sm text-muted">Loading your workspace…</div>;
   }
@@ -38,49 +49,46 @@ export function AppShell({ role, children }: { role: ProductRole; children: Reac
     window.location.replace("/app/");
   }
 
-  const Icon = workspace.icon;
+  const tabs = workspace.nav.map((label) => ({ label, id: slug(label) }));
+  const active = tabs.find((t) => t.id === hash)?.id ?? tabs[0]?.id;
+
   return (
-    <div className="min-h-screen bg-[#f6f8f5] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
-      <aside className="bg-forest text-white/75 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <div className="flex items-center justify-between px-4 py-4 lg:px-5 lg:py-5">
-          <span className="rounded-lg bg-white px-2.5 py-1.5">
-            <Image src="/logo.svg" alt="KlimateX Waste" width={120} height={28} className="h-6 w-auto" />
-          </span>
-          <button type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="rounded-md p-1.5 text-white lg:hidden">
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+    <div className="min-h-screen bg-white">
+      <header className="sticky top-0 z-30 border-b border-line bg-white print:hidden">
+        <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-4 px-4 sm:px-6">
+          <Link href="/" aria-label="KlimateX Waste home" className="shrink-0">
+            <Image src="/logo.svg" alt="KlimateX Waste" width={150} height={32} priority className="h-7 w-auto" />
+          </Link>
+          <nav aria-label="Workspace" className="ml-4 hidden h-full items-stretch gap-6 md:flex">
+            {tabs.map((t) => (
+              <a key={t.id} href={`#${t.id}`} aria-current={active === t.id ? "page" : undefined} className={`flex items-center border-b-2 text-[14px] font-medium transition-colors ${active === t.id ? "border-forest text-forest" : "border-transparent text-body hover:text-ink"}`}>
+                {t.label}
+              </a>
+            ))}
+          </nav>
+          <div className="ml-auto flex min-w-0 items-center gap-3">
+            <span className="hidden min-w-0 text-right lg:block">
+              <span className="block truncate text-[13px] font-medium leading-tight text-ink">{user.name}</span>
+              <span className="block truncate text-[11.5px] leading-tight text-muted">{user.email}</span>
+            </span>
+            <button type="button" onClick={leave} className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] font-medium text-body hover:bg-mint hover:text-ink">
+              <LogOut size={15} /> Sign out
+            </button>
+          </div>
         </div>
-        <nav aria-label="Workspace" className={`${menuOpen ? "block" : "hidden"} px-3 pb-3 lg:block lg:flex-1`}>
-          {workspace.nav.map((item, index) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-              onClick={() => setMenuOpen(false)}
-              aria-current={index === 0 ? "page" : undefined}
-              className={`mb-0.5 block rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 hover:text-white ${index === 0 ? "bg-white/12 font-medium text-white" : ""}`}
-            >
-              {item}
+        <nav aria-label="Workspace sections" className="flex gap-5 overflow-x-auto border-t border-line px-4 [scrollbar-width:none] md:hidden">
+          {tabs.map((t) => (
+            <a key={t.id} href={`#${t.id}`} aria-current={active === t.id ? "page" : undefined} className={`shrink-0 border-b-2 py-2.5 text-[13.5px] font-medium ${active === t.id ? "border-forest text-forest" : "border-transparent text-body"}`}>
+              {t.label}
             </a>
           ))}
         </nav>
-        <div className={`${menuOpen ? "block" : "hidden"} border-t border-white/10 px-5 py-4 lg:block`}>
-          <p className="truncate text-sm font-medium text-white">{user.name}</p>
-          <p className="truncate text-xs">{user.email}</p>
-          <button type="button" onClick={leave} className="mt-3 inline-flex items-center gap-1.5 text-xs hover:text-white">
-            <LogOut size={14} /> Sign out
-          </button>
-        </div>
-      </aside>
+      </header>
 
-      <main className="min-w-0 px-4 py-7 sm:px-8 sm:py-9">
-        <header className="flex items-start gap-3">
-          <Icon size={26} strokeWidth={1.8} className="mt-0.5 text-forest" aria-hidden />
-          <div>
-            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em]">{workspace.title}</h1>
-            <p className="mt-1 text-sm text-body">{workspace.summary}</p>
-          </div>
-        </header>
-        <div className="mt-7">{children}</div>
+      <main className="mx-auto max-w-[1200px] px-4 pb-16 pt-7 sm:px-6">
+        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">{workspace.title}</h1>
+        <p className="mt-1 text-[14px] text-body">{workspace.summary}</p>
+        <div className="mt-6">{children}</div>
       </main>
     </div>
   );

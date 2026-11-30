@@ -27,9 +27,9 @@ const primary = "inline-flex h-12 w-full items-center justify-center gap-2 round
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-line bg-white p-4 sm:p-5">
-      <h3 className="flex items-center gap-2.5 text-[15px] font-semibold">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest text-[12px] font-semibold text-white">{n}</span>
+    <section className="rounded-2xl bg-white p-5 sm:p-6">
+      <h3 className="flex items-center gap-2.5 text-[16px] font-semibold">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest text-[13px] font-semibold text-white">{n}</span>
         {title}
       </h3>
       <div className="mt-3.5">{children}</div>
@@ -134,7 +134,7 @@ export function NewPickup({ prices, request, onDone }: { prices: Price[]; reques
     onDone();
   }
 
-  if (result) return <Result result={result.data} live={result.live} kg={result.kg} onAgain={again} />;
+  if (result) return <Result result={result.data} live={result.live} kg={result.kg} items={items} prices={prices} phone={phone} onAgain={again} />;
 
   return (
     <form onSubmit={submit} className="space-y-3.5">
@@ -164,8 +164,8 @@ export function NewPickup({ prices, request, onDone }: { prices: Price[]; reques
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between rounded-xl bg-mint px-3.5 py-3 text-sm">
-          <span>{formatKg(totalKg)} on the scale</span>
-          <span className="text-right"><span className="font-semibold">≈ {formatKobo(estimate)}</span><span className="block text-xs text-body">to the household, illustrative</span></span>
+          <span className="text-[15px] font-semibold tabular-nums">{formatKg(totalKg)} <span className="font-normal text-body">on the scale</span></span>
+          <span className="text-right"><span className="text-[15px] font-semibold tabular-nums">≈ {formatKobo(estimate)}</span><span className="block text-xs text-body">to the household, illustrative</span></span>
         </div>
       </Step>
 
@@ -248,67 +248,80 @@ function SortingResult({ check, declared, mismatch, prices }: { check: SortingCh
   );
 }
 
-function Result({ result, live, kg, onAgain }: { result: PickupResult; live: boolean; kg: number; onAgain: () => void }) {
+function Result({ result, live, kg, items, prices, phone, onAgain }: { result: PickupResult; live: boolean; kg: number; items: { material: string; kg: number }[]; prices: Price[]; phone: string; onAgain: () => void }) {
   const { fraud, payout, household_grade: grade, collector_score: score } = result;
   const rise = score ? score.after - score.before : 0;
+  const row = "flex items-baseline justify-between gap-4 py-2 text-[14.5px]";
+  const label = "text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted";
   return (
-    <div className="space-y-3.5">
-      {!live && <p className="rounded-xl border border-[#f1d9a6] bg-[#fdf6e6] px-3.5 py-2.5 text-[12.5px] text-[#5c3d00]">Sample result. The recycling service can&apos;t be reached, so nothing was saved or paid.</p>}
+    <div className="space-y-4">
+      {!live && <p className="text-[12.5px] text-[#8a5a00]">Sample result. The recycling service can&apos;t be reached, so nothing was saved or paid.</p>}
 
-      <section className={`rounded-2xl p-5 text-white ${fraud.passed ? "bg-forest" : "bg-[#7a4a00]"}`}>
-        <p className="flex items-center gap-2 text-[17px] font-semibold">
-          {fraud.passed ? <ShieldCheck size={22} className="text-lime" /> : <ShieldAlert size={22} />}
-          {fraud.passed ? "Checks passed" : "Held for review"}
-        </p>
-        <p className="mt-1 text-sm text-white/80">
-          {fraud.passed ? `${formatKg(kg)} saved. Every check on this pickup passed.` : `${formatKg(kg)} saved, but nothing is paid until our team reviews it.`}
-        </p>
-        {fraud.flags.length > 0 && (
-          <ul className="mt-3 space-y-1.5">
-            {fraud.flags.map((f) => (
-              <li key={f} className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm"><TriangleAlert size={14} /> {flagLabel(f)}</li>
+      <article className="overflow-hidden rounded-2xl bg-white">
+        <header className={`px-5 py-4 text-white sm:px-6 ${fraud.passed ? "bg-forest" : "bg-[#7a4a00]"}`}>
+          <p className="flex items-center gap-2 text-[18px] font-semibold">
+            {fraud.passed ? <ShieldCheck size={22} className="text-lime" /> : <ShieldAlert size={22} />}
+            {fraud.passed ? "Pickup verified" : "Held for review"}
+          </p>
+          <p className="mt-0.5 text-[13px] text-white/75">{result.pickup?.id ? `Pickup ${result.pickup.id} · ` : ""}household {phone}</p>
+        </header>
+
+        <div className="px-5 py-5 sm:px-6">
+          <p className={label}>Weighed</p>
+          <dl className="mt-1 divide-y divide-dashed divide-line">
+            {items.map((i) => (
+              <div key={i.material} className={row}><dt>{materialLabel(i.material, prices)}</dt><dd className="tabular-nums">{formatKg(i.kg)}</dd></div>
             ))}
-          </ul>
-        )}
-      </section>
+            <div className={`${row} font-semibold`}><dt>Total on the scale</dt><dd className="tabular-nums">{formatKg(kg)}</dd></div>
+          </dl>
 
-      <section className="rounded-2xl border border-line bg-white p-5">
-        <p className="text-[13px] font-medium text-body">Paid to the household</p>
-        {payout ? (
-          <>
-            <p className="mt-1 text-[30px] font-semibold leading-tight tracking-tight">{formatKobo(payout.kobo)}</p>
-            <p className="mt-1 text-[13px] text-body">
-              {payout.status.toLowerCase() === "paid" ? "Sent to their Access wallet" : `Status: ${flagLabel(payout.status)}`}
-              {payout.reference && <> · <span className="font-mono text-[12px]">{payout.reference}</span></>}
-            </p>
-          </>
-        ) : (
-          <p className="mt-1 text-[15px]">No payout yet. It is released once the checks pass.</p>
-        )}
-      </section>
+          <p className={`${label} mt-5`}>Checks</p>
+          {fraud.passed ? (
+            <p className="mt-1.5 flex items-center gap-2 text-[14.5px]"><CheckCircle2 size={16} className="text-leaf" /> Weight, photo and history checks passed</p>
+          ) : (
+            <ul className="mt-1.5 space-y-1.5">
+              {fraud.flags.map((f) => <li key={f} className="flex items-center gap-2 text-[14.5px] text-[#7a4a00]"><TriangleAlert size={15} /> {flagLabel(f)}</li>)}
+              <li className="text-[13px] text-body">Nothing is paid until our team reviews it.</li>
+            </ul>
+          )}
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <section className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-[13px] font-medium text-body">Household grade</p>
-          {grade && grade.after ? (
-            <div className="mt-3 flex items-center gap-3">
-              <GradeChange before={grade.before} after={grade.after} size={52} />
-              <p className="text-sm text-body">{grade.before && grade.before !== grade.after ? `Up from ${grade.before} to ${grade.after}` : `Stays at ${grade.after}`}</p>
+          <div className="mt-5 border-t-2 border-ink pt-4">
+            <p className={label}>Paid to the household</p>
+            {payout ? (
+              <>
+                <p className="mt-1 text-[40px] font-semibold leading-none tracking-[-0.02em] tabular-nums">{formatKobo(payout.kobo)}</p>
+                <p className="mt-2 text-[13px] text-body">
+                  {payout.status.toLowerCase() === "paid" ? "Sent to their Access wallet" : `Status: ${flagLabel(payout.status)}`}
+                  {payout.reference && <> · <span className="font-mono text-[12px]">{payout.reference}</span></>}
+                </p>
+              </>
+            ) : <p className="mt-1 text-[15px]">No payout yet. It is released once the checks pass.</p>}
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
+            <div>
+              <p className={label}>Household grade</p>
+              {grade && grade.after ? (
+                <div className="mt-2"><GradeChange before={grade.before} after={grade.after} size={48} /><p className="mt-1.5 text-[13px] text-body">{grade.before && grade.before !== grade.after ? `Up from ${grade.before} to ${grade.after}` : `Stays at ${grade.after}`}</p></div>
+              ) : <p className="mt-2 text-sm text-body">No change</p>}
             </div>
-          ) : <p className="mt-2 text-sm text-body">No change yet.</p>}
-        </section>
-        <section className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-[13px] font-medium text-body">Your Green Credit Score</p>
-          {score ? (
-            <p className="mt-2 flex items-center gap-2.5 text-[26px] font-semibold tracking-tight">
-              <span className="text-muted">{score.before.toFixed(1)}</span>
-              <ArrowRight size={18} className="text-muted" aria-hidden />
-              {score.after.toFixed(1)}
-              {rise !== 0 && <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${rise > 0 ? "bg-[#e4f3d5] text-[#27500a]" : "bg-red-50 text-red-800"}`}>{rise > 0 ? "+" : ""}{Math.round(rise * 10) / 10}</span>}
-            </p>
-          ) : <p className="mt-2 text-sm text-body">No change yet.</p>}
-        </section>
-      </div>
+            <div>
+              <p className={label}>Your score</p>
+              {score ? (
+                <>
+                  <p className="mt-2 flex items-baseline gap-2 text-[26px] font-semibold leading-none tabular-nums">
+                    <span className="text-[17px] font-medium text-muted">{score.before.toFixed(1)}</span>
+                    <ArrowRight size={16} className="self-center text-muted" aria-hidden />
+                    {score.after.toFixed(1)}
+                  </p>
+                  <p className="mt-1.5 text-[13px] text-body">{rise > 0 ? `Up ${rise.toFixed(1)}` : rise < 0 ? `Down ${Math.abs(rise).toFixed(1)}` : "No change"} on your Green Credit Score</p>
+                </>
+              ) : <p className="mt-2 text-sm text-body">No change</p>}
+            </div>
+          </div>
+        </div>
+        <p className="border-t border-dashed border-line px-5 py-3 text-[12px] text-muted sm:px-6">Synthetic pilot data. Prices are illustrative.</p>
+      </article>
 
       <button type="button" onClick={onAgain} className={primary}>Record another pickup</button>
     </div>

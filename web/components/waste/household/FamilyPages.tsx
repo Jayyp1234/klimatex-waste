@@ -8,92 +8,82 @@ import { Kpi, PageHeader, Panel, Pill, ViewAll } from "@/components/household/ui
 import { api, signOut } from "@/lib/api";
 import { formatPhone, realEmail } from "@/lib/payout";
 import { errorText, flagLabel, formatKg, formatKobo, materialLabel, wasteDate, type HouseholdPickup, type Price } from "@/lib/waste";
-import { DataNote, GradeChange, GradeScale } from "./parts";
-import { PayoutPill, RequestForm, WeeklyChart } from "./RecyclingPage";
+import { Figure, GradeLadder, Ledger, MixBar, QuietNote, WeeklyBars } from "./parts";
+import { RequestForm } from "./RecyclingPage";
 import { BASE, useFamily } from "./RecyclingShell";
 
-const co2 = (kg: number) => <Co2Text text={`${kg.toLocaleString("en-NG", { maximumFractionDigits: 1 })} kg CO₂e`} />;
-
-function PickupRows({ pickups, prices }: { pickups: HouseholdPickup[]; prices: Price[] }) {
-  if (pickups.length === 0) return <p className="px-5 py-10 text-center text-sm text-body">No pickups yet. Request your first one.</p>;
-  return (
-    <ul className="divide-y divide-line">
-      {pickups.map((p) => (
-        <li key={p.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5">
-          <div className="min-w-0">
-            <p className="text-sm font-medium">{wasteDate(p.at)} <span className="font-normal text-body">· collected by {p.collector_name}</span></p>
-            <p className="mt-0.5 text-[13px] text-body">
-              {p.items.map((i, n) => (
-                <span key={n}>{n > 0 && ", "}{materialLabel(i.material, prices)} {formatKg(i.kg)}{i.missorted && <span className="text-[#8a5a00]"> (mixed in)</span>}</span>
-              ))}
-            </p>
-            {p.fraud_flags.length > 0 && (
-              <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#8a5a00]"><TriangleAlert size={13} /> Being checked: {p.fraud_flags.map(flagLabel).join(", ")}</p>
-            )}
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-semibold">{formatKobo(p.payout_kobo)}</span>
-            <PayoutPill status={p.payout_status} />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const section = "rounded-2xl bg-white p-5 sm:p-7";
+const h2 = "text-[17px] font-semibold tracking-tight";
 
 function OpenRequests() {
   const { requests, prices } = useFamily();
   const open = requests.filter((r) => !["done", "completed", "cancelled", "closed", "collected"].includes(r.status.toLowerCase()));
   if (open.length === 0) return null;
   return (
-    <ul className="mt-5 space-y-2 border-t border-line pt-4">
+    <ul className="mt-6 divide-y divide-line border-t border-line text-[13.5px]">
       {open.map((r) => (
-        <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-[#fbfcfa] px-3.5 py-2.5 text-[13.5px]">
+        <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
           <span><span className="font-medium">{r.materials.map((m) => materialLabel(m, prices)).join(", ") || "Pickup"}</span><span className="text-body"> · {wasteDate(r.preferred_date)}</span></span>
-          {r.status.toLowerCase() === "accepted" ? <Pill tone="green">Collector coming</Pill> : <Pill tone="amber">Waiting for a collector</Pill>}
+          <span className="inline-flex items-center gap-1.5 text-body"><span className={`h-1.5 w-1.5 rounded-full ${r.status.toLowerCase() === "accepted" ? "bg-[#2f8f2f]" : "bg-[#c98a00]"}`} />{r.status.toLowerCase() === "accepted" ? "Collector coming" : "Waiting for a collector"}</span>
         </li>
       ))}
     </ul>
   );
 }
 
+function useSince() {
+  const { waste } = useFamily();
+  const first = waste.pickups.map((p) => p.at.slice(0, 10)).filter(Boolean).sort()[0];
+  return first ? new Date(`${first}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : null;
+}
+
 /* ───────────────────────── Home ───────────────────────── */
 
 export function HomePage() {
   const { user, waste, prices, live, reload } = useFamily();
+  const since = useSince();
   const improved = waste.grade_before && waste.grade_before !== waste.grade;
+  const verified = waste.pickups.filter((p) => p.fraud_flags.length === 0).length;
   return (
     <>
-      <PageHeader title={`Welcome back, ${user.name}`} description="Sort your waste, a collector weighs it at your door, and you're paid per kilo into your wallet." />
-      <DataNote live={live} />
+      <div>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Welcome back, {user.name}</h1>
+        <QuietNote live={live} />
+      </div>
 
-      <section className="grid gap-5 rounded-2xl border border-line bg-white p-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] xl:items-center">
+      <section className={`${section} grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12`}>
         <div>
-          <p className="text-[13px] font-medium text-body">Waste Climate Grade</p>
-          <div className="mt-3 flex items-center gap-4">
-            <GradeChange before={waste.grade_before} after={waste.grade} size={72} />
-            <p className="text-[15px] leading-snug">
-              {improved ? <>You moved from <strong>{waste.grade_before}</strong> to <strong>{waste.grade}</strong>.</> : <>Your home is grade <strong>{waste.grade}</strong>.</>}
-              <span className="mt-0.5 block text-[13px] text-body">A is best. The more you sort and recycle, the higher you climb.</span>
-            </p>
-          </div>
-          <div className="mt-4 max-w-[360px]"><GradeScale grade={waste.grade} /></div>
+          <p className="text-[12.5px] font-medium text-body">Waste Climate Grade</p>
+          <p className="mt-1 text-[22px] font-semibold leading-tight tracking-tight">
+            {improved ? <>You moved from {waste.grade_before} to {waste.grade}.</> : <>Your home is grade {waste.grade}.</>}
+          </p>
+          <p className="mt-1 max-w-[440px] text-[14px] text-body">
+            A is best. Every sorted bag a collector weighs moves you up{waste.potential_grade && waste.potential_grade < waste.grade ? `, and grade ${waste.potential_grade} is within reach` : ""}.
+          </p>
+          <div className="mt-5 max-w-[460px]"><GradeLadder grade={waste.grade} before={waste.grade_before} target={waste.potential_grade} score={waste.grade_score} /></div>
+          <Link href={`${BASE}certificate/`} className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-leaf hover:underline">View certificate <ArrowRight size={15} /></Link>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Kpi icon={Wallet} label="Earned" value={formatKobo(waste.earned_kobo)} detail="Paid into your wallet" />
-          <Kpi icon={Scale} label="Recycled" value={formatKg(waste.verified_kg)} detail="Weighed and checked" />
-          <Kpi icon={Leaf} label="Avoided" value={co2(waste.co2e_avoided_kg)} detail="CO₂e avoided, not credits" />
+        <div className="flex flex-col justify-center gap-7 border-line lg:border-l lg:pl-12">
+          <Figure label="Earned" value={formatKobo(waste.earned_kobo)} note={since ? `Into your wallet since ${since}` : "Paid into your wallet after each pickup"} />
+          <Figure label="Recycled" value={waste.verified_kg.toLocaleString("en-NG", { maximumFractionDigits: 1 })} unit="kg" note={`Weighed at your door over ${verified} pickup${verified === 1 ? "" : "s"}`} />
+          <Figure label={<Co2Text text="CO₂e avoided" />} value={waste.co2e_avoided_kg.toLocaleString("en-NG", { maximumFractionDigits: 1 })} unit={<Co2Text text="kg CO₂e" />} note="An estimate of emissions avoided, not credits" />
         </div>
       </section>
 
-      <Panel title="Request a pickup" description="Tell us what you've sorted. A collector nearby accepts and comes to weigh it.">
+      <section className={section}>
+        <h2 className={h2}>Request a pickup</h2>
+        <p className="mb-5 mt-1 text-[14px] text-body">Tell us what you&apos;ve sorted. A collector nearby accepts and comes to weigh it.</p>
         <RequestForm prices={prices} onSent={reload} live={live} />
         <OpenRequests />
-      </Panel>
+      </section>
 
-      <Panel title="Recent pickups" actions={<ViewAll href={`${BASE}pickups/`} />} flush>
-        <PickupRows pickups={waste.pickups.slice(0, 4)} prices={prices} />
-      </Panel>
+      <section className={section}>
+        <div className="mb-4 flex items-baseline justify-between gap-3">
+          <h2 className={h2}>Recent pickups</h2>
+          <Link href={`${BASE}pickups/`} className="inline-flex items-center gap-1 text-[13.5px] font-medium text-leaf hover:underline">All pickups <ArrowRight size={14} /></Link>
+        </div>
+        <Ledger pickups={waste.pickups.slice(0, 4)} prices={prices} empty="No pickups yet. Request your first one above." />
+      </section>
     </>
   );
 }
@@ -104,18 +94,21 @@ export function PickupsPage() {
   const { waste, prices, live, reload } = useFamily();
   return (
     <>
-      <PageHeader title="Pickups" description="Ask for a pickup and see every bag a collector weighed at your door." />
-      <DataNote live={live} />
-      <Panel title="Request a pickup" description="Pick what you've sorted and a day that suits you.">
+      <div>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Pickups</h1>
+        <QuietNote live={live} />
+      </div>
+      <section className={section}>
+        <h2 className={h2}>Request a pickup</h2>
+        <p className="mb-5 mt-1 text-[14px] text-body">Pick what you&apos;ve sorted and a day that suits you.</p>
         <RequestForm prices={prices} onSent={reload} live={live} />
         <OpenRequests />
-      </Panel>
-      <Panel title="Your weekly trend" description="Kilos recycled each week, with that week's grade">
-        <WeeklyChart weekly={waste.weekly} />
-      </Panel>
-      <Panel title="Pickup history" flush>
-        <PickupRows pickups={waste.pickups} prices={prices} />
-      </Panel>
+      </section>
+      <section className={section}>
+        <h2 className={h2}>Pickup history</h2>
+        <p className="mb-4 mt-1 text-[14px] text-body">Every bag a collector weighed at your door. Weights are in kilos.</p>
+        <Ledger pickups={waste.pickups} prices={prices} empty="No pickups yet. Request your first one above." />
+      </section>
     </>
   );
 }
@@ -124,44 +117,48 @@ export function PickupsPage() {
 
 export function EarningsPage() {
   const { waste, prices, live } = useFamily();
+  const since = useSince();
   const paid = waste.pickups.filter((p) => p.payout_kobo > 0);
   const held = waste.pickups.filter((p) => p.fraud_flags.length > 0).length;
   return (
     <>
-      <PageHeader title="Earnings" description="What your recycling has paid you, and what each material is worth." />
-      <DataNote live={live} />
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Kpi icon={Wallet} label="Earned so far" value={formatKobo(waste.earned_kobo)} detail={<Link href={`${BASE}settings/payments/`} className="text-leaf hover:underline">Where we pay you</Link>} />
-        <Kpi icon={Scale} label="Recycled" value={formatKg(waste.verified_kg)} detail="Weighed and checked" />
-        <Kpi icon={TriangleAlert} label="Being checked" value={held} detail={held ? "Paid once our team clears them" : "Nothing held"} />
+      <div>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em]">Earnings</h1>
+        <QuietNote live={live} />
       </div>
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Panel title="Earned by material" flush>
-          {waste.by_material.length === 0 ? <p className="px-5 py-8 text-center text-sm text-body">Nothing weighed yet.</p> : (
-            <ul className="divide-y divide-line">
-              {waste.by_material.map((m) => (
-                <li key={m.material} className="flex items-center justify-between px-5 py-3 text-sm">
-                  <span>{materialLabel(m.material, prices)} <span className="text-body">· {formatKg(m.kg)}</span></span>
-                  <span className="font-semibold">{formatKobo(m.kobo)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-        <Panel title="What we pay per kilo" description="Illustrative prices" flush>
-          <ul className="divide-y divide-line">
+      <section className={`${section} grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-12`}>
+        <div className="flex flex-col gap-7">
+          <Figure label="Earned so far" value={formatKobo(waste.earned_kobo)} note={<>{since ? `Since ${since}. ` : ""}<Link href={`${BASE}settings/payments/`} className="text-leaf hover:underline">Where we pay you</Link></>} />
+          <Figure label="Recycled" value={waste.verified_kg.toLocaleString("en-NG", { maximumFractionDigits: 1 })} unit="kg" note={`${paid.length} paid pickup${paid.length === 1 ? "" : "s"}${held ? `, ${held} being checked` : ""}`} />
+        </div>
+        <div className="min-w-0 border-line lg:border-l lg:pl-12">
+          <h2 className={h2}>Kilos recycled each week</h2>
+          <p className="mb-3 mt-1 text-[13px] text-body">Bar colour is that week&apos;s grade.</p>
+          <WeeklyBars weekly={waste.weekly} />
+        </div>
+      </section>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className={section}>
+          <h2 className={`${h2} mb-4`}>Where it came from</h2>
+          <MixBar rows={waste.by_material} prices={prices} />
+        </section>
+        <section className={section}>
+          <h2 className={h2}>What we pay per kilo</h2>
+          <p className="mt-1 text-[13px] text-body">Illustrative prices, not market prices.</p>
+          <ul className="mt-3 divide-y divide-line text-sm">
             {prices.map((p) => (
-              <li key={p.material} className="flex items-center justify-between px-5 py-3 text-sm">
+              <li key={p.material} className="flex items-center justify-between py-2">
                 <span>{p.label}</span>
-                <span className="font-semibold">{p.kobo_per_kg > 0 ? `${formatKobo(p.kobo_per_kg)} / kg` : <span className="font-normal text-body">Collected free</span>}</span>
+                <span className="font-semibold tabular-nums">{p.kobo_per_kg > 0 ? `${formatKobo(p.kobo_per_kg)} / kg` : <span className="font-normal text-body">Collected free</span>}</span>
               </li>
             ))}
           </ul>
-        </Panel>
+        </section>
       </div>
-      <Panel title="Payments" description="One payment for each pickup that passed its checks" flush>
-        <PickupRows pickups={paid} prices={prices} />
-      </Panel>
+      <section className={section}>
+        <h2 className={`${h2} mb-4`}>Payments</h2>
+        <Ledger pickups={paid} prices={prices} empty="No payments yet." />
+      </section>
     </>
   );
 }
